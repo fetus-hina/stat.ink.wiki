@@ -135,4 +135,23 @@
       new data for [きのこの山 vs たけのこの里]
       ```
 
-5. Say "Yay!"
+5. Back to `root` user and say "Yay!"
+  - `$ exit`
+
+## Setup PHP (PHP-FPM; FastCGI Process Manager)
+
+1. Change directory to `/etc/opt/remi/php70/php-fpm.d`:
+  - `# cd /etc/opt/remi/php70/php-fpm.d`
+
+2. Edit the config file: (Replace process owner name, "apache" to "alice" (i.e. your account name))
+  - `# perl -i -pe 's/^user = apache/user = alice/' www.conf`
+
+3. Start it:
+  - `# systemctl enable php70-php-fpm`
+  - `# systemctl start php70-php-fpm`
+
+4. Check running:
+  - `# ps aux | grep php-fpm`
+    - Some lines will be displayed, start with "`alice`(your account name)" and end with "php-fpm: pool www" like `alice 13968 0.0 0.6 403688 7116 ? S 04:53 0:00 php-fpm: pool www`
+  - `# netstat -ln | grep ':9000'`
+    - A line will be displayed like `tcp 0 0 127.0.0.1:9000 0.0.0.0:* LISTEN`
