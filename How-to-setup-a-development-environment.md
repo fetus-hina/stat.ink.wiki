@@ -57,7 +57,7 @@
   - `$ psql --version` ("psql (PostgreSQL) 9.5.2" or something will be display.)
 
 4. Clone the source:
-  - `$ git clone https://github.com/fetus-hina/stat.ink.git`
+  - `$ git clone https://github.com/fetus-hina/stat.ink.git` (This URL can replace to your forked project URL)
 
 5. Initialize the project:
   - `$ cd stat.ink`
@@ -155,3 +155,24 @@
     - Some lines will be displayed, start with "`alice`(your account name)" and end with "php-fpm: pool www" like `alice 13968 0.0 0.6 403688 7116 ? S 04:53 0:00 php-fpm: pool www`
   - `# netstat -ln | grep ':9000'`
     - A line will be displayed like `tcp 0 0 127.0.0.1:9000 0.0.0.0:* LISTEN`
+
+## Setup H2O web server
+
+1. Copy configuration file from the project:
+  - `# cp -n /home/alice/stat.ink/docker/h2o/h2o.conf /etc/h2o/h2o.conf`
+
+2. Adjust directory name: (`/home/statink` to `/home/alice`(your home directory))
+  - `# perl -i -pe 's#/home/statink#/home/alice#g' /etc/h2o/h2o.conf`
+
+3. Start it:
+  - `# systemctl enable h2o`
+  - `# systemctl start h2o`
+
+## Test running
+
+1. Switch user to `alice`: (optional, but recommended)
+  - `# su - alice`
+
+2. Request to server:
+  - `$ curl http://127.0.0.1/`
+    - Raw HTML document will be displayed.
