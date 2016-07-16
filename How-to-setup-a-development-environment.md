@@ -12,6 +12,8 @@
 5. Choice "Install CentOS 7"
 6. Install CentOS 7 system. (use Google if needed)
 
+(After this step, I recommend you use a terminal-emulator software like PuTTY.)
+
 # Setup
 
 1. (Re-)boot the machine and login as `root`.
