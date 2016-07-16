@@ -43,10 +43,26 @@
 
 ## Setup user's account
 
-1. Setup user's environment to use some application.
+1. Setup user's environment to use some application:
   - `$ echo 'source /opt/remi/php70/enable' >> .bashrc`
   - `$ echo 'source /opt/rh/rh-nodejs4/enable' >> .bashrc`
   - `$ echo 'source /opt/rh/rh-postgresql95/enable' >> .bashrc`
 
-2. Reload user's environment
+2. Reload user's environment:
   - `$ source .bashrc`
+
+3. Test it:
+  - `$ php -v` ("PHP 7.0.8 (cli)" or something will be display.)
+  - `$ node -v` ("v4.4.2" or something will be display.)
+  - `$ psql --version` ("psql (PostgreSQL) 9.5.2" or something will be display.)
+
+4. Clone the source:
+  - `$ git clone https://github.com/fetus-hina/stat.ink.git`
+
+5. Initialize the project:
+  - `$ cd stat.ink`
+  - `$ make init` (May take a VERY LONG TIME)
+
+6. Get the DB password: (The password is auto-generated in previous step)
+  - `$ cat config/db.php`
+    - The db configuration will be displayed. Find the password and memorize it.
