@@ -5,7 +5,7 @@
 3. Run VirtualBox and create new virtual machine.
   - Name: "CentOS 7" or something
   - Type: Linux
-  - Virsion: Red Hat (64 bit)
+  - Version: Red Hat (64 bit)
   - Memory: 1024 MB
   - Disk: Create new VDI, 15 GB
 4. Start it and "insert" downloaded ISO file.
