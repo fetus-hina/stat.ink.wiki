@@ -34,7 +34,19 @@
 1. Create user: (Skip this step if already created at install-time.)
   - `# useradd alice` (`alice` should replaced to your name)
 
-2. Change user to `alice`:
+2. Change home directory's permission: (If not, H2O web server returns `403 forbidden` later.)
+  - `# chmod 701 /home/alice`
+
+3. Change user to `alice`:
   - `# su - alice`
     - The prompt will be changed to `$`.
 
+## Setup user's account
+
+1. Setup user's environment to use some application.
+  - `$ echo 'source /opt/remi/php70/enable' >> .bashrc`
+  - `$ echo 'source /opt/rh/rh-nodejs4/enable' >> .bashrc`
+  - `$ echo 'source /opt/rh/rh-postgresql95/enable' >> .bashrc`
+
+2. Reload user's environment
+  - `$ source .bashrc`
