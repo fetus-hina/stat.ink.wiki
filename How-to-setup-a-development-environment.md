@@ -37,11 +37,11 @@
 2. Change home directory's permission: (If not, H2O web server returns `403 forbidden` later.)
   - `# chmod 701 /home/alice`
 
-3. Change user to `alice`:
+3. Switch user to `alice`:
   - `# su - alice`
     - The prompt will be changed to `$`.
 
-## Setup user's account
+## Setup user's account and the project
 
 1. Setup user's environment to use some application:
   - `$ echo 'source /opt/remi/php70/enable' >> .bashrc`
@@ -66,3 +66,71 @@
 6. Get the DB password: (The password is auto-generated in previous step)
   - `$ cat config/db.php`
     - The db configuration will be displayed. Find the password and memorize it.
+
+7. Back to `root` account:
+  - `$ exit`
+
+## Setup database
+
+1. Initialize DB structure:
+  - `# sudo -u postgres scl enable rh-postgresql95 -- initdb --pgdata=/var/opt/rh/rh-postgresql95/lib/pgsql/data --encoding=UNICODE --locale=en_US.UTF8`
+
+2. Edit client-authentication settings:
+  - `# echo 'local all all peer' > /var/opt/rh/rh-postgresql95/lib/pgsql/data/pg_hba.conf`
+  - `# echo 'host all all 127.0.0.1/32 md5' >> /var/opt/rh/rh-postgresql95/lib/pgsql/data/pg_hba.conf`
+  - `# echo 'host all all ::1/128 md5' >> /var/opt/rh/rh-postgresql95/lib/pgsql/data/pg_hba.conf`
+    - Note: First command has `>` and other commands have `>>`. THIS IS A IMPORTANT THING. (First one is overwrite the file. Second one is append to the file.)
+
+3. Start the db server:
+  - `# systemctl enable rh-postgresql95-postgresql.service` (Mark as an auto-started daemon)
+  - `# systemctl start rh-postgresql95-postgresql.service` (Start it)
+
+4. Create a db user ("role"):
+  - `# sudo -u postgres scl enable rh-postgresql95 -- createuser -DRSP statink`
+    - The prompt `Enter password for new role:` will be displayed. You should input the DB password that memorized previous section.
+
+5. Create a db:
+  - `# sudo -u postgres scl enable rh-postgresql95 -- createdb -E UNICODE -O statink -T template0 statink`
+
+## Setup the project, again
+
+1. Switch to the user:
+  - `# su - alice`
+
+2. Change "current" directory to project's directory.
+  - `$ cd stat.ink`
+
+3. Run `make` command:
+  - `$ make`
+
+4. DB test: (Update stages information)
+  - `$ ./yii splapi/map-update`
+    - If the db works, it will be display like below:
+
+      ```
+      regular...
+      Querying http://splapi.retrorocket.biz/regular ...
+      count(new_data) = 1875
+      Converting to insert data...
+      inserting...
+      done.
+      gachi...
+      Querying http://splapi.retrorocket.biz/gachi ...
+      count(new_data) = 1875
+      Converting to insert data...
+      inserting...
+      done.
+      splatfest...
+      Querying http://splapi.retrorocket.biz/fes ...
+      new data for [ボケ vs ツッコミ]
+      new data for [イカ vs タコ]
+      new data for [愛 vs おカネ]
+      new data for [山の幸 vs 海の幸]
+      new data for [赤いきつね vs 緑のたぬき]
+      new data for [カンペキなカラダ vs カンペキな頭脳]
+      new data for [ポケットモンスター 赤vs緑]
+      new data for [ガンガンいこうぜ vs いのちだいじに]
+      new data for [ツナマヨネーズ vs 紅しゃけ]
+      new data for [オシャレなパーティー vs コスプレパーティー]
+      new data for [きのこの山 vs たけのこの里]
+      ```
