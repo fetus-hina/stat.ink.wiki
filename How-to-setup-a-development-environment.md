@@ -134,3 +134,5 @@
       new data for [オシャレなパーティー vs コスプレパーティー]
       new data for [きのこの山 vs たけのこの里]
       ```
+
+5. Say "Yay!"
