@@ -28,3 +28,13 @@
   - `# yum-config-manager --enable jp3cki jp3cki-h2o-2.1`
 5. Install packages:
   - `# yum install -y ImageMagick brotli git h2o jpegoptim php70-php-cli php70-php-fpm php70-php-gd php70-php-intl php70-php-json php70-php-mbstring php70-php-mcrypt php70-php-opcache php70-php-pdo php70-php-pecl-msgpack php70-php-pecl-zip php70-php-pgsql php70-php-xml php70-runtime pngcrush rh-nodejs4-npm rh-postgresql95-postgresql rh-postgresql95-postgresql-server`
+
+## Create and switch user
+
+1. Create user: (Skip this step if already created at install-time.)
+  - `# useradd alice` (`alice` should replaced to your name)
+
+2. Change user to `alice`:
+  - `# su - alice`
+    - The prompt will be changed to `$`.
+
