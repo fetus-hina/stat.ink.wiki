@@ -10,14 +10,14 @@
   - Disk: Create new VDI, 15 GB
 4. Start it and "insert" downloaded ISO file.
 5. Choice "Install CentOS 7"
-6. Install CentOS 7 system. (use Google if needed)
+6. Install CentOS 7 system. (Google for detailed instructions if you need)
 
-(After this step, I recommend you use a terminal-emulator software like PuTTY.)
+(After this step, I recommend you using a terminal-emulator software like PuTTY.)
 
-# Setup
+# Setup additional packages
 
-1. (Re-)boot the machine and login as `root`.
-2. Run some commands to install and update basic packages: (`#` is a prompt, run as root)
+1. (Re-)boot the virtual machine and login as `root`.
+2. Run following commands to install and update basic packages: (`#` is a prompt, run as root)
   - `# yum update -y` : update installed packages
   - `# yum install -y @base @core` : install basic packages
   - `# yum install -y centos-release-scl-rh epel-release scl-utils`
@@ -33,10 +33,10 @@
 
 ## Create and switch user
 
-1. Create user: (Skip this step if already created at install-time.)
-  - `# useradd alice` (`alice` should replaced to your name)
+1. Create user: (Skip this step if already created one at install-time.)
+  - `# useradd alice` (`alice` should be replaced to your name)
 
-2. Change home directory's permission: (If not, H2O web server returns `403 forbidden` later.)
+2. Change the permission of your home directory: (Otherwise, H2O web server returns `403 forbidden` later.)
   - `# chmod 701 /home/alice`
 
 3. Switch user to `alice`:
@@ -54,25 +54,25 @@
   - `$ source .bashrc`
 
 3. Test it:
-  - `$ php -v` ("PHP 7.0.8 (cli)" or something will be display.)
-  - `$ node -v` ("v4.4.2" or something will be display.)
-  - `$ psql --version` ("psql (PostgreSQL) 9.5.2" or something will be display.)
+  - `$ php -v` (Should say "PHP 7.0.8 (cli)" or something.)
+  - `$ node -v` (Should say "v4.4.2" or something.)
+  - `$ psql --version` (Should say "psql (PostgreSQL) 9.5.2" or something.)
 
-4. Clone the source:
-  - `$ git clone https://github.com/fetus-hina/stat.ink.git` (This URL can replace to your forked project URL)
+4. Clone stat.ink source:
+  - `$ git clone https://github.com/fetus-hina/stat.ink.git` (Or your repository URL forked)
 
 5. Initialize the project:
   - `$ cd stat.ink`
   - `$ make init` (May take a VERY LONG TIME)
 
-6. Get the DB password: (The password is auto-generated in previous step)
+6. Find the initial DB password: (The password is auto-generated in previous step)
   - `$ cat config/db.php`
-    - The db configuration will be displayed. Find the password and memorize it.
+    - The database configuration will be shown. Find the password and keep it safe.
 
 7. Back to `root` account:
   - `$ exit`
 
-## Setup database
+## Setup a database
 
 1. Initialize DB structure:
   - `# sudo -u postgres scl enable rh-postgresql95 -- initdb --pgdata=/var/opt/rh/rh-postgresql95/lib/pgsql/data --encoding=UNICODE --locale=en_US.UTF8`
