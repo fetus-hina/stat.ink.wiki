@@ -23,11 +23,11 @@
   - `# yum install -y centos-release-scl-rh epel-release scl-utils`
   - `# yum-config-manager --enable epel`
 3. Setup Remi-safe RPM repository:
-  - `# yum install -y http://rpms.famillecollet.com/enterprise/7/safe/x86_64/remi-release-7.2-1.el7.remi.noarch.rpm`
+  - `# yum install -y http://rpms.famillecollet.com/enterprise/remi-release-7.rpm`
   - `# yum-config-manager --enable remi-safe`
 4. Setup JP3CKI (AIZAWA Hina) RPM repository:
   - `# curl -sL https://rpm.fetus.jp/jp3cki.repo -o /etc/yum.repos.d/jp3cki.repo`
-  - `# yum-config-manager --enable jp3cki jp3cki-h2o-2.1`
+  - `# yum-config-manager --enable jp3cki jp3cki-h2o-mainline`
 5. Install packages:
   - `# yum install -y ImageMagick brotli git h2o jpegoptim php71-php-cli php71-php-fpm php71-php-gd php71-php-intl php71-php-json php71-php-mbstring php71-php-mcrypt php71-php-opcache php71-php-pdo php71-php-pecl-msgpack php71-php-pecl-zip php71-php-pgsql php71-php-xml php71-runtime pngcrush rh-nodejs4-npm rh-postgresql95-postgresql rh-postgresql95-postgresql-server`
 
