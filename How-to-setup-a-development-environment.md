@@ -29,7 +29,7 @@
   - `# curl -sL https://rpm.fetus.jp/jp3cki.repo -o /etc/yum.repos.d/jp3cki.repo`
   - `# yum-config-manager --enable jp3cki jp3cki-h2o-2.1`
 5. Install packages:
-  - `# yum install -y ImageMagick brotli git h2o jpegoptim php70-php-cli php70-php-fpm php70-php-gd php70-php-intl php70-php-json php70-php-mbstring php70-php-mcrypt php70-php-opcache php70-php-pdo php70-php-pecl-msgpack php70-php-pecl-zip php70-php-pgsql php70-php-xml php70-runtime pngcrush rh-nodejs4-npm rh-postgresql95-postgresql rh-postgresql95-postgresql-server`
+  - `# yum install -y ImageMagick brotli git h2o jpegoptim php71-php-cli php71-php-fpm php71-php-gd php71-php-intl php71-php-json php71-php-mbstring php71-php-mcrypt php71-php-opcache php71-php-pdo php71-php-pecl-msgpack php71-php-pecl-zip php71-php-pgsql php71-php-xml php71-runtime pngcrush rh-nodejs4-npm rh-postgresql95-postgresql rh-postgresql95-postgresql-server`
 
 ## Create and switch user
 
@@ -46,7 +46,7 @@
 ## Setup user's account and the project
 
 1. Setup user's environment to use some application:
-  - `$ echo 'source /opt/remi/php70/enable' >> .bashrc`
+  - `$ echo 'source /opt/remi/php71/enable' >> .bashrc`
   - `$ echo 'source /opt/rh/rh-nodejs4/enable' >> .bashrc`
   - `$ echo 'source /opt/rh/rh-postgresql95/enable' >> .bashrc`
 
@@ -54,7 +54,7 @@
   - `$ source .bashrc`
 
 3. Test it:
-  - `$ php -v` (Should say "PHP 7.0.8 (cli)" or something.)
+  - `$ php -v` (Should say "PHP 7.1.1 (cli)" or something.)
   - `$ node -v` (Should say "v4.4.2" or something.)
   - `$ psql --version` (Should say "psql (PostgreSQL) 9.5.2" or something.)
 
@@ -142,15 +142,15 @@
 
 ## Setup PHP (PHP-FPM; FastCGI Process Manager)
 
-1. Change directory to `/etc/opt/remi/php70/php-fpm.d`:
-  - `# cd /etc/opt/remi/php70/php-fpm.d`
+1. Change directory to `/etc/opt/remi/php71/php-fpm.d`:
+  - `# cd /etc/opt/remi/php71/php-fpm.d`
 
 2. Edit the config file: (Replace process owner name, "apache" to "alice" (i.e. your account name))
   - `# perl -i -pe 's/^user = apache/user = alice/' www.conf`
 
 3. Start it:
-  - `# systemctl enable php70-php-fpm`
-  - `# systemctl start php70-php-fpm`
+  - `# systemctl enable php71-php-fpm`
+  - `# systemctl start php71-php-fpm`
 
 4. Check running:
   - `# ps aux | grep php-fpm`
