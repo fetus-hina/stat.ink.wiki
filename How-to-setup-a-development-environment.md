@@ -28,8 +28,10 @@
 4. Setup JP3CKI (AIZAWA Hina) RPM repository:
   - `# curl -sL https://rpm.fetus.jp/jp3cki.repo -o /etc/yum.repos.d/jp3cki.repo`
   - `# yum-config-manager --enable jp3cki jp3cki-h2o-mainline`
+5. Setup Node.JS RPM repository:
+  - `# curl --silent --location https://rpm.nodesource.com/setup_7.x | bash -`
 5. Install packages:
-  - `# yum install -y ImageMagick brotli git h2o jpegoptim php71-php-cli php71-php-fpm php71-php-gd php71-php-intl php71-php-json php71-php-mbstring php71-php-mcrypt php71-php-opcache php71-php-pdo php71-php-pecl-msgpack php71-php-pecl-zip php71-php-pgsql php71-php-xml php71-runtime pngcrush rh-nodejs4-npm rh-postgresql95-postgresql rh-postgresql95-postgresql-server`
+  - `# yum install -y ImageMagick brotli git h2o jpegoptim php71-php-cli php71-php-fpm php71-php-gd php71-php-intl php71-php-json php71-php-mbstring php71-php-mcrypt php71-php-opcache php71-php-pdo php71-php-pecl-msgpack php71-php-pecl-zip php71-php-pgsql php71-php-xml php71-runtime pngcrush rh-postgresql95-postgresql rh-postgresql95-postgresql-server nodejs`
 
 ## Create and switch user
 
@@ -47,7 +49,6 @@
 
 1. Setup user's environment to use some application:
   - `$ echo 'source /opt/remi/php71/enable' >> .bashrc`
-  - `$ echo 'source /opt/rh/rh-nodejs4/enable' >> .bashrc`
   - `$ echo 'source /opt/rh/rh-postgresql95/enable' >> .bashrc`
 
 2. Reload user's environment:
@@ -55,7 +56,7 @@
 
 3. Test it:
   - `$ php -v` (Should say "PHP 7.1.1 (cli)" or something.)
-  - `$ node -v` (Should say "v4.4.2" or something.)
+  - `$ node -v` (Should say "v7.5.0" or something.)
   - `$ psql --version` (Should say "psql (PostgreSQL) 9.5.2" or something.)
 
 4. Clone stat.ink source:
