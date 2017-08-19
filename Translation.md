@@ -5,6 +5,7 @@ BASIC INFO AND REFERENCE
 ------------------------
 
 - First, please read [Yii Framework 2 I18N document](http://www.yiiframework.com/doc-2.0/guide-tutorial-i18n.html) (Particularly "Plural" Section).
+- The author, 相沢陽菜 *AIZAWA Hina*<sup>[?](https://en.wikipedia.org/wiki/Japanese_name#Japanese_names_in_English_and_other_Western_languages) [?](https://en.wikipedia.org/wiki/Romanization_of_Japanese)</sup>, is not good at English. Living in Japan and speak only Japanese. So some sentences may ugly English.
 - Mainly, the website's messages in US-English. So, we should translate US-English to other languages.
 - Some Japanese texts are not translated and not written how to translate it on this page.
 - The website uses layered translation. For example, if a user shows in Canadian French, the website will refer to the files in the following order: `fr-CA, fr, (not translated)`.
