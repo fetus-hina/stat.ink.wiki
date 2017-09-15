@@ -58,7 +58,7 @@ UPDATE EXISTS LANGUAGE/REGION
 2. Visit [the project page](https://github.com/fetus-hina/stat.ink) and click "Fork" button on the top right.
     Then, GitHub creates a "forked" repository like `youraccount/stat.ink`
 3. Open your repository page. (Maybe already opened!)
-4. Move to "migrations/<lanuguage-code>" directory
+4. Move to "messages/_lanuguage-code_" directory
 5. Open a file like "weapon2.php"
 6. Click the pen icon on the top right to edit the file
 7. Edit the file. It's in PHP format. If use single quotation mark or backslash, you need to  escape characters like \\' or \\\\
