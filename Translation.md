@@ -30,7 +30,7 @@ BASIC INFO AND REFERENCE
     About Chinese, don't omit region codes.
 
     - Chinese (China, Simplified 简体) `zh-CN` : use `zh-CN`
-    - Chinese (Taiwan, Traditional 繁体) `zh-TW` : use `zh-TW`
+    - Chinese (Taiwan, Traditional 繁體) `zh-TW` : use `zh-TW`
 
     These rules for only technical reasons. There is no political intention.
 
