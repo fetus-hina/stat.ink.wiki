@@ -9,7 +9,7 @@ BASIC INFO AND REFERENCE
 - Mainly, the website's messages in US-English. So, we should translate US-English to other languages.
 - Some Japanese texts are not translated and not written how to translate it on this page.
 - The website uses layered translation. For example, if a user shows in Canadian French, the website will refer to the files in the following order: `fr-CA, fr, (not translated)`.
-- In stat.ink, the main country of use of the language is represented by language code only (except English). For example:
+- In stat.ink, the main country of use of the language is represented by language code only (except English and Chinese). For example:
 
     - Japanese (Japan) `ja-JP` : use `ja`
     - Spanish (Spain) `es-ES` : use `es`
@@ -27,7 +27,12 @@ BASIC INFO AND REFERENCE
     - English (US) `en-US` : use `en` (and not use translation files)
     - English (UK) `en-GB` : use `en-GB`
 
-    This rule for only technical reasons. There is no political intention.
+    About Chinese, don't omit region codes.
+
+    - Chinese (China, Simplified 简体) `zh-CN` : use `zh-CN`
+    - Chinese (Taiwan, Traditional 繁体) `zh-TW` : use `zh-TW`
+
+    These rules for only technical reasons. There is no political intention.
 
 SUPPORT NEW LANGUAGE/REGION
 ---------------------------
