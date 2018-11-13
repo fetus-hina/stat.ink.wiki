@@ -195,10 +195,10 @@
 4. DB test: (Update stages information)
    データベースのテストを行います: (試しに、ステージの情報を取得して更新します)
 
-  - `$ ./yii splatoon2-ink/update`
+    - `$ ./yii splatoon2-ink/update`
 
   Note: This action makes a request to [splatoon2.ink](https://splatoon2.ink/) (3rd party website/API). Please do not repeat this action.  
-  メモ: このアクションは、[splatoon2.ink](https://splatoon2.ink/) （第三者の作成したウェブサイト/API）。このアクションを繰り返さないようにしてください。
+  メモ: このアクションは、[splatoon2.ink](https://splatoon2.ink/) （第三者の作成したウェブサイト/API）にアクセスします。このアクションを繰り返さないようにしてください。
 
 5. Back to `root` user and say "Yay!"
    `root` に戻ります。
