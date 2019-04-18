@@ -50,7 +50,7 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 3. Setup Remi-safe RPM repository:  
    Remi-safe RPM レポジトリを設定します:
 
-    - `# yum install -y http://rpms.famillecollet.com/enterprise/remi-release-7.rpm`
+    - `# yum install -y https://rpms.remirepo.net/enterprise/remi-release-7.rpm`
     - `# yum-config-manager --enable remi-safe`
 
 4. Setup JP3CKI (AIZAWA Hina) RPM repository:  
@@ -62,7 +62,7 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 5. Setup Node.JS RPM repository:  
    Node.JS のレポジトリを設定します:
 
-    - `# curl -sL https://rpm.nodesource.com/setup_11.x | bash -`
+    - `# curl -sL https://rpm.nodesource.com/setup_10.x | bash -`
 
 6. Setup PostgreSQL RPM repository:  
    PostgreSQL のレポジトリを設定します:
@@ -72,7 +72,7 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 7. Install packages:  
    パッケージをインストールします:
 
-    - `# yum install -y ImageMagick brotli diff gcc-c++ gearmand git h2o jpegoptim make nodejs patch php72-php-cli php72-php-fpm php72-php-gd php72-php-intl php72-php-json php72-php-mbstring php72-php-mcrypt php72-php-opcache php72-php-pdo php72-php-pecl-gearman php72-php-pecl-msgpack php72-php-pecl-zip php72-php-pgsql php72-php-process php72-php-xml php72-runtime pngcrush postgresql11 postgresql11-server unzip zopfli`
+    - `# yum install -y ImageMagick brotli diff gcc-c++ gearmand git h2o jpegoptim make nodejs patch php73-php-cli php73-php-fpm php73-php-gd php73-php-intl php73-php-json php73-php-mbstring php73-php-mcrypt php73-php-opcache php73-php-pdo php73-php-pecl-gearman php73-php-pecl-msgpack php73-php-pecl-zip php73-php-pgsql php73-php-process php73-php-xml php73-runtime pngcrush postgresql11 postgresql11-server unzip zopfli`
 
 8. Disable SELinux (Not recommended for real server):  
    SELinux を無効化します (実運用時にはおすすめしません):
@@ -105,7 +105,7 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 1. Setup user's environment to use some application:  
    いくつかの非標準アプリケーションを使用するために設定を追加します:
 
-    - `$ echo 'source scl_source enable php72' >> .bash_profile`
+    - `$ echo 'source scl_source enable php73' >> .bash_profile`
 
 2. Reload user's environment:  
    追加の設定を反映するために環境をリロードします:
@@ -115,7 +115,7 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 3. Test it:  
    動作の確認を行います:
 
-    - `$ php -v` (Should say "PHP 7.2.x (cli)" or something.)
+    - `$ php -v` (Should say "PHP 7.3.x (cli)" or something.)
     - `$ node -v` (Should say "v10.x.x" or something.)
     - `$ psql --version` (Should say "psql (PostgreSQL) 11.x" or something.)
 
@@ -218,7 +218,7 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 1. Change directory:  
    カレントディレクトリを変更します:
 
-    - `# cd /etc/opt/remi/php72/php-fpm.d`
+    - `# cd /etc/opt/remi/php73/php-fpm.d`
 
 2. Edit the config file: (Replace process owner name, "apache" to "statink" (i.e. your account name))  
    設定ファイルを更新します: （プロセス実行者の名前を "apache" から "statink"、つまりあなたのアカウントに変更します）
@@ -228,8 +228,8 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 3. Start it:  
    起動します:
    
-    - `# systemctl enable php72-php-fpm`
-    - `# systemctl start php72-php-fpm`
+    - `# systemctl enable php73-php-fpm`
+    - `# systemctl start php73-php-fpm`
 
 4. Check running:  
    動作の確認をします:
