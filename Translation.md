@@ -34,6 +34,17 @@ BASIC INFO AND REFERENCE
 
     These rules for only technical reasons. There is no political intention.
 
+    ```
+    messages/
+      ja/        # ... for Japanese. Japanese is used only in Japan and no inherited data.
+      es/        # ... for European Spanish (i.e., Spain's)
+      es-MX/     # ... for American Spanish
+      en/        # ... for American English (i.e., US's); Special rule for English
+      en-GB/     # ... for European English (i.e., UK's)
+      zh-CN/     # ... for Simplified Chinese (People's Republic of China); Special rule for Chinese
+      zh-TW/     # ... for Traditional Chinese (Taiwan, Hong Kong, Macau)
+    ```
+
 SUPPORT POLICY
 --------------
 
