@@ -30,7 +30,7 @@ BASIC INFO AND REFERENCE
     About Chinese, don't omit region codes.
 
     - Chinese (PRC, Simplified 简体) `zh-CN` : use `zh-CN`
-    - Chinese (Taiwan, Traditional 繁體) `zh-TW` : use `zh-TW`
+    - Chinese (Taiwan/Hong Kong/Macau, Traditional 繁體) `zh-TW` : use `zh-TW`
 
     These rules for only technical reasons. There is no political intention.
 
@@ -43,9 +43,9 @@ SUPPORT POLICY
 
 Exceptions for Chinese: If Nintendo only releases in Taiwan (繁體中文), it will be as follows (it is the same also when releasing in PRC(简体中文) only):
 
-- Common words: You can translate all the words properly. Instead of a simple letter replacement, you can use another word (e.g. 鮪魚→金枪鱼).
+- Common words: You can translate all the words properly. Instead of a simple letter replacement, you can use another word (e.g. 鮪魚↔金枪鱼).
 
-- Proper nouns: You can simply replace the letters (e.g. 東→东). Unless you agree with the Chinese community, you can not use different words.
+- Proper nouns: You can simply replace the letters (e.g. 東↔东). Unless you agree with the Chinese community, you can not use different words.
 
 _Proper nouns: weapons', stages' and so on._
 
