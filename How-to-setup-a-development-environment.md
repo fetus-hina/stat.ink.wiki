@@ -72,7 +72,7 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 7. Install packages:  
    パッケージをインストールします:
 
-    - `# yum install -y ImageMagick brotli diff gcc-c++ gearmand git h2o jpegoptim make nodejs patch php73-php-cli php73-php-fpm php73-php-gd php73-php-intl php73-php-json php73-php-mbstring php73-php-mcrypt php73-php-opcache php73-php-pdo php73-php-pecl-gearman php73-php-pecl-msgpack php73-php-pecl-zip php73-php-pgsql php73-php-process php73-php-xml php73-runtime pngcrush postgresql11 postgresql11-server unzip zopfli`
+    - `# yum install -y ImageMagick brotli diff gcc-c++ git h2o jpegoptim make nodejs patch php73-php-cli php73-php-fpm php73-php-gd php73-php-intl php73-php-json php73-php-mbstring php73-php-mcrypt php73-php-opcache php73-php-pdo php73-php-pecl-msgpack php73-php-pecl-zip php73-php-pgsql php73-php-process php73-php-xml php73-runtime pngcrush postgresql11 postgresql11-server unzip zopfli`
 
 8. Disable SELinux (Not recommended for real server):  
    SELinux を無効化します (実運用時にはおすすめしません):
