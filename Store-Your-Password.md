@@ -18,6 +18,24 @@ And it will be updated accordingly if necessary.
 
 (*) "encrypt": Technically, the "encrypt" is not the correct term.
 
+If our database is leaked due to some kind of accident, the hashed password will be known to the attacker ("cracker", maybe you know as a "hacker").  
+They'll try to get your password to log in to our website or for another purpose, but it is impossible in the realistic time.  
+However, if you use a sufficiently simple password (e.g., "password", "qwerty1234"), the attacker will be able to log in quickly by trying them first.
+
+So, you should use strong password and don't use same the password with another website or application.
+
+## Password requirements
+
+  - All characters can be used. (Even you can use emoji 😀, kanji 漢字, Arabic alphabet العَرَبِيَّة‎ and so on if the browser allows.)
+  - 8 characters or more (recommended: 10 characters or more)
+  - The maximum number of characters is not defined (Accepts up to a few **megabytes**, but have not tested. I believe no one is using such a password.)
+
+## How to generate strong password?
+
+  1. Use the password generator that built in to the browser.
+  2. Use the password generator that built in the password manager software.
+  3. Use the password generator that provided on the web like [1Password's](https://1password.com/password-generator/).
+
 ## Where can I verify the process?
 
 When you register to our system, your data is processed by [`app\models\RegisterForm`](https://github.com/fetus-hina/stat.ink/blob/master/models/RegisterForm.php).  
@@ -44,7 +62,7 @@ This is a best practice as far as I know.
 
 ## Examples of passwords that are actually stored to the DB
 
-- The password "password" with Argon2id:
+- The password "password" with Argon2id (current algorithm):
   - `$argon2id$v=19$m=65536,t=4,p=1$SFlnLi54UGs5eThVcXo0Nw$ThCfkdY4QB6spqRH5MGY4AHVvQJbnk6atfaPaehZmxM`
   - `$argon2id$v=19$m=65536,t=4,p=1$QUNIS0xnbUxOVzNzTnNDVw$XALZgNidmKTiRpZmtpNB0PXL5hmJ3tOapAvzVMlHu4E`
   - `$argon2id$v=19$m=65536,t=4,p=1$WVdDbHQveFhGdk55Tm8zTw$gVGmuWqDc5VjxVTPKZeg33GBVQ+I/EIiEbkoEWE1cfU`
