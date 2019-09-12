@@ -1,6 +1,6 @@
 # Store Your Password
 
-## TL;DL
+## TL;DR
 
 - Your password will be stored to our DB securely with latest technology.
 - Your password will be hashed (simply: encrypted) and won't be decrypted by author or attacker.
