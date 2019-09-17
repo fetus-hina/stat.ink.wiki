@@ -1,28 +1,45 @@
-# Store Your Password
+# Store Your Password パスワードの保存
 
 ## TL;DR
 
-- Your password will be stored to our DB securely with latest technology.
-- Your password will be hashed (simply: encrypted) and won't be decrypted by author or attacker.
-- Nevertheless, create a password that is strong enough.
+- Your password will be stored to our DB securely with latest technology.  
+  パスワードは最新の技術を使用して安全にデータベースに保存されます。
 
-## Is my password stores securely?
+- Your password will be hashed (simply: encrypted) and won't be decrypted by author or attacker.  
+  パスワードはハッシュ化（「暗号化」）され、管理者や攻撃者は復元することができません。
 
-Yes, of course.
+- Nevertheless, create a password that is strong enough.  
+  それらにかかわらず、強いパスワードを作成して使用してください。
 
-Our system "encrypts(*)" your password with a ["hash function"](https://en.wikipedia.org/wiki/Cryptographic_hash_function) based on the latest technology and stores it.
-Once hashed, no one can access to your raw password (including the author).
+## Is my password stores securely?  パスワードは安全に保存されますか?
+
+Yes, of course.  
+はい、もちろん。
+
+Our system "encrypts(\*)" your password with a ["hash function"](https://en.wikipedia.org/wiki/Cryptographic_hash_function) based on the latest technology and stores it.
+Once hashed, no one can access to your raw password (including the author).  
+stat.inkシステムはパスワードを最新の技術に基づくハッシュ関数で「暗号化(\*)」して保存します。  
+生パスワードは管理者も含めて誰も取得することができません。
 
 At this time, your password will be hashed using the [Argon2id](https://en.wikipedia.org/wiki/Argon2) algorithm.  
-And it will be updated accordingly if necessary.
+And it will be updated accordingly if necessary.  
+現時点では、パスワードは Argon2id アルゴリズムを使用して「暗号化」されます。  
+また、必要があれば最新のアルゴリズムに更新し、強度を保ちます。
 
-(*) "encrypt": Technically, the "encrypt" is not the correct term.
+(\*) "encrypt": Technically, the "encrypt" is not the correct term.  
+(\*) 「暗号化」: 技術的には「暗号化」は正しくない用語です。正しくは「ハッシュ化」などと言います。
 
 If our database is leaked due to some kind of accident, the hashed password will be known to the attacker ("cracker", maybe you know as a "hacker").  
-They'll try to get your password to log in to our website or for another purpose, but it is impossible in the realistic time.  
-However, if you use a sufficiently simple password (e.g., "password", "qwerty1234"), the attacker will be able to log in quickly by trying them first.
+もし、何らかの事故などによってデータベースの内容が漏れた場合、ハッシュ化されたパスワードが攻撃者に知られることになります。（攻撃者はクラッカー、一般にハッカーとして知られる存在だと考えればよいでしょう）
 
-So, you should use strong password and don't use same the password with another website or application.
+They'll try to get your password to log in to our website or for another purpose, but it is impossible in the realistic time.  
+攻撃者はstat.inkにログインするためまたは別の目的のために実際のパスワードを得ようとしますが、現実的な時間ではそれは不可能です。（よって、安全と見なせます）
+
+However, if you use a sufficiently simple password (e.g., "password", "qwerty1234"), the attacker will be able to log in quickly by trying them first.  
+しかし、もし単純なパスワード（例えば "password" や "qwerty1234"）を利用している場合、攻撃者はまずそれらのデータを一通り試してみることで実際のパスワードを素早く知ることができてしまいます。
+
+So, you should use strong password and don't use same the password with another website or application.  
+ですから、十分な強度を持ったパスワードを作成し、他のサイトやアプリと共用しないようにしてください。
 
 ## Password requirements
 
