@@ -41,17 +41,27 @@ However, if you use a sufficiently simple password (e.g., "password", "qwerty123
 So, you should use strong password and don't use same the password with another website or application.  
 ですから、十分な強度を持ったパスワードを作成し、他のサイトやアプリと共用しないようにしてください。
 
-## Password requirements
+## Password requirements パスワードに対する要求
 
-  - All characters can be used. (Even you can use emoji 😀, kanji 漢字, Arabic alphabet العَرَبِيَّة‎ and so on if the browser allows.)
-  - 8 characters or more (recommended: 10 characters or more)
-  - The maximum number of characters is not defined (Accepts up to a few **megabytes**, but have not tested. I believe no one is using such a password.)
+  - All characters can be used. (Even you can use emoji 😀, kanji 漢字, Arabic alphabet العَرَبِيَّة‎ and so on if the browser allows.)  
+    すべての文字が使用可能です。（ブラウザが許すなら、絵文字、漢字、アラビア文字なども入力できます）
 
-## How to generate strong password?
+  - 8 characters or more (recommended: 10 characters or more)  
+    8 文字以上で作成してください（推奨: 10 文字以上）
 
-  1. Use the password generator that built in to the browser.
-  2. Use the password generator that built in the password manager software.
-  3. Use the password generator that provided on the web like [1Password's](https://1password.com/password-generator/).
+  - The maximum number of characters is not defined (Accepts up to a few **megabytes**, but have not tested. I believe no one is using such a password.)  
+    最大文字数は未定義です。（数メガバイトまで受け入れるはずですが、テストしていません）
+
+## How to generate strong password? パスワードの生成方法
+
+  1. Use the password generator that built in to the browser.  
+     ブラウザに内蔵のパスワードジェネレータを使用します。
+
+  2. Use the password generator that built in the password manager software.  
+     パスワード管理アプリに付属のパスワードジェネレータを使用します。
+
+  3. Use the password generator that provided on the web like [1Password's](https://1password.com/password-generator/).  
+     ウェブ上の信頼できるパスワードジェネレータを使用します。例えば [1Password](https://1password.com/password-generator/)
 
 ## Where can I verify the process?
 
