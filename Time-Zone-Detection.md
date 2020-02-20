@@ -53,6 +53,7 @@ If the time zone estimated by GeoIP is “our known time zone”, it will be use
 |America/Guyana|Guyana|
 |Pacific/Honolulu|Hawaii|
 |America/Tegucigalpa|Honduras|
+|Atlantic/Reykjavik|Iceland|
 |Asia/Tokyo|Japan|
 |Asia/Seoul|Korea|
 |Australia/Lord_Howe|Lord Howe Island|
