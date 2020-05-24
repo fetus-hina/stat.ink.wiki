@@ -181,7 +181,7 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 5. Create a db:  
    データベースの作成を行います:
 
-    - `# sudo -u postgres createdb -E UTF-8 -l en_US.UTF8 -O statink statink`
+    - `# sudo -u postgres createdb -E UTF-8 -l en_US.UTF-8 -O statink statink`
 
 ## Setup the project, again / プロジェクトの設定の続き
 
