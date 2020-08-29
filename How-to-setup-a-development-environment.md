@@ -6,8 +6,8 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 
 # Manual Setup
 
-** To simplify the explanation, this setup procedure is not intended for actual operation. If you set up this kind of setup in actual operation, you will encounter security problems. **  
-** このセットアップ手順は説明の簡略化のため、実際の運用を前提とはしていません。実運用でこのような設定を行うと、セキュリティ上の問題等が発生します。 **
+**To simplify the explanation, this setup procedure is not intended for actual operation. If you set up this kind of setup in actual operation, you will encounter security problems.**  
+**このセットアップ手順は説明の簡略化のため、実際の運用を前提とはしていません。実運用でこのような設定を行うと、セキュリティ上の問題等が発生します。**
 
 # Setup a Virtual Machine / 仮想マシンのセットアップ
 
