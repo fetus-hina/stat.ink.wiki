@@ -45,6 +45,34 @@ BASIC INFO AND REFERENCE
       zh-TW/     # ... for Traditional Chinese (Taiwan, Hong Kong, Macau)
     ```
 
+- Starting in late August 2020, we began using machine translated messages. The messages have been translated using [DeepL](https://www.deepl.com/translator).
+  Users can be configured not to use machine translation.
+
+  The translated files are located in the `messages/_deepl` directory.
+
+    ```
+    messages/
+      _deepl/
+        de/     # German translations
+        es/     # Spanish translations
+        fr/     # French translations
+        it/     # Italian translations
+        nl/     # Nederlands translations
+        ru/     # Russian translations
+        zh/     # Simplified Chinese translations
+        zh-TW/  # Traditional Chinese translations
+    ```
+
+  These probably include improper translations.
+  You guys can review these files, but you can't request modifications.
+  These files are automatically generated, and any changes you make to them will be destroyed in the future.
+
+  If you encounter problems with the quality of the machine translation, please submit a request to make changes to the regular translation files (located in `messages/LANGCODE/`, not in `_deepl` directory).
+
+  _Special rule to Traditional Chinese:_
+  Because DeepL only supports Simplified Chinese, we use automatic conversion from Simplified Chinese to generate Traditional Chinese.
+  We use [OpenCC](https://github.com/BYVoid/OpenCC) for this conversion.
+
 SUPPORT POLICY
 --------------
 
