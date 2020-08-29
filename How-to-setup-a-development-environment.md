@@ -62,17 +62,17 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 5. Setup Node.JS RPM repository:  
    Node.JS のレポジトリを設定します:
 
-    - `# curl -sL https://rpm.nodesource.com/setup_10.x | bash -`
+    - `# curl -fsL https://rpm.nodesource.com/setup_12.x | bash -`
 
 6. Setup PostgreSQL RPM repository:  
    PostgreSQL のレポジトリを設定します:
 
-    - `# yum install -y https://download.postgresql.org/pub/repos/yum/11/redhat/rhel-7-x86_64/pgdg-centos11-11-2.noarch.rpm`
+    - `# yum install -y 'https://download.postgresql.org/pub/repos/yum/reporpms/EL-7-x86_64/pgdg-redhat-repo-latest.noarch.rpm'`
 
 7. Install packages:  
    パッケージをインストールします:
 
-    - `# yum install -y ImageMagick brotli diff gcc-c++ git h2o jpegoptim make nodejs patch php73-php-cli php73-php-fpm php73-php-gd php73-php-intl php73-php-json php73-php-mbstring php73-php-mcrypt php73-php-opcache php73-php-pdo php73-php-pecl-msgpack php73-php-pecl-zip php73-php-pgsql php73-php-process php73-php-xml php73-runtime pngcrush postgresql11 postgresql11-server unzip zopfli`
+    - `# yum install -y ImageMagick brotli diff gcc-c++ git h2o jpegoptim make nodejs patch php74-php-cli php74-php-fpm php74-php-gd php74-php-intl php74-php-json php74-php-mbstring php74-php-mcrypt php74-php-opcache php74-php-pdo php74-php-pecl-msgpack php74-php-pecl-zip php74-php-pgsql php74-php-process php74-php-sodium php74-php-xml php74-runtime pngcrush postgresql12 postgresql12-server unzip zopfli`
 
 8. Disable SELinux (Not recommended for real server):  
    SELinux を無効化します (実運用時にはおすすめしません):
@@ -105,7 +105,7 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 1. Setup user's environment to use some application:  
    いくつかの非標準アプリケーションを使用するために設定を追加します:
 
-    - `$ echo 'source scl_source enable php73' >> .bash_profile`
+    - `$ echo 'source scl_source enable php74' >> .bash_profile`
 
 2. Reload user's environment:  
    追加の設定を反映するために環境をリロードします:
@@ -115,9 +115,9 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 3. Test it:  
    動作の確認を行います:
 
-    - `$ php -v` (Should say "PHP 7.3.x (cli)" or something.)
-    - `$ node -v` (Should say "v10.x.x" or something.)
-    - `$ psql --version` (Should say "psql (PostgreSQL) 11.x" or something.)
+    - `$ php -v` (Should say "PHP 7.4.x (cli)" or something.)
+    - `$ node -v` (Should say "v12.x.x" or something.)
+    - `$ psql --version` (Should say "psql (PostgreSQL) 12.x" or something.)
 
 4. Clone stat.ink source:
    stat.ink のソースを clone します:
@@ -148,14 +148,14 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 1. Initialize DB structure:  
    データベース構造の初期化を行います:
 
-    - `# PGSETUP_INITDB_OPTIONS="-E UTF-8 --locale=en_US.UTF8 -k" /usr/pgsql-11/bin/postgresql-11-setup initdb`
+    - `# PGSETUP_INITDB_OPTIONS="-E UTF-8 --locale=en_US.UTF8 -k" /usr/pgsql-12/bin/postgresql-12-setup initdb`
 
 2. Edit client-authentication settings:  
    認証のための設定を行います:
 
-    - `# echo 'local all all peer' > /var/lib/pgsql/11/data/pg_hba.conf`
-    - `# echo 'host all all 127.0.0.1/32 md5' >> /var/lib/pgsql/11/data/pg_hba.conf`
-    - `# echo 'host all all ::1/128 md5' >> /var/lib/pgsql/11/data/pg_hba.conf`
+    - `# echo 'local all all peer' > /var/lib/pgsql/12/data/pg_hba.conf`
+    - `# echo 'host all all 127.0.0.1/32 md5' >> /var/lib/pgsql/12/data/pg_hba.conf`
+    - `# echo 'host all all ::1/128 md5' >> /var/lib/pgsql/12/data/pg_hba.conf`
 
    Note: First command has `>` and other commands have `>>`.  
    THIS IS A IMPORTANT THING.  
@@ -168,8 +168,8 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 3. Start the db server:  
    データベースサーバの起動を行います:
 
-  - `# systemctl enable postgresql-11.service`
-  - `# systemctl start postgresql-11.service`
+  - `# systemctl enable postgresql-12.service`
+  - `# systemctl start postgresql-12.service`
 
 4. Create a DB user ("role"):
    データベースユーザ(ロール "role" といいます)の作成を行います:
@@ -218,7 +218,7 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 1. Change directory:  
    カレントディレクトリを変更します:
 
-    - `# cd /etc/opt/remi/php73/php-fpm.d`
+    - `# cd /etc/opt/remi/php74/php-fpm.d`
 
 2. Edit the config file: (Replace process owner name, "apache" to "statink" (i.e. your account name))  
    設定ファイルを更新します: （プロセス実行者の名前を "apache" から "statink"、つまりあなたのアカウントに変更します）
@@ -228,8 +228,8 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 3. Start it:  
    起動します:
    
-    - `# systemctl enable php73-php-fpm`
-    - `# systemctl start php73-php-fpm`
+    - `# systemctl enable php74-php-fpm`
+    - `# systemctl start php74-php-fpm`
 
 4. Check running:  
    動作の確認をします:
