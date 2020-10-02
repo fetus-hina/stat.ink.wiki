@@ -6,15 +6,15 @@ There are areas that we have not yet explicitly supported, but those who need th
 
 ## Country and Region
 
-For political reasons, some areas may not be recognized as a country. We treat them as a state if they look substantially like a country.
+For political reasons, some "areas" may not be recognized as a country. We treat them as a country if they look substantially like so.
 
 Examples of these regions include Taiwan (Republic of China) and North Korea (Democratic People's Republic of Korea).
 
-Requests from these areas are always valid and we don't accept any claim to invalidate it. Because they are due to the relationship between identity and political decisions.
+Requests from these "countries" are always valid and we don't accept any claim to invalidate them. Because they are due to the relationship between identity and political decisions.
 
-Nevertheless, if they are not substantially state, we may refuse to add them. An example of one of those countries is [the Principality of Sealand](https://en.wikipedia.org/wiki/Principality_of_Sealand).
+Nevertheless, if they are not substantially country, we may refuse to add them. An example of one of those countries is [the Principality of Sealand](https://en.wikipedia.org/wiki/Principality_of_Sealand).
 
-Please note that the rules listed here are to not unfairly exclude areas like Taiwan, not to make political claims.
+Please note that the rules listed here are to not unfairly exclude "countries" like Taiwan, not to make political claims.
 
 ## List of currently supported time zones
 
