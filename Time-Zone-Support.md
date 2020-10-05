@@ -30,17 +30,3 @@ If we need to revise the information, please [create an issue](https://github.co
 If we need to add a time zone or change the "IANA Identifier", please let me know which "identifier" is appropriate.
 A list of the available "identifiers" can be found here: https://www.php.net/manual/en/timezones.php  
 (Never specify an identifier in "Others" page.)
-
-## Addition requests
-
-If your country doesn't exist in the list above (e.g., African countries), or a reasonable time zone doesn't exist in it, you can request to be added.
-
-If possible, please tell us all about the time zone you are using in your country and the countries around you. Because we don't know as much about the area you live in as you do.
-
-A request can be made by [creating an issue](https://github.com/fetus-hina/stat.ink/issues/new).
-
-Here's the information you'll need:
-
-  - Region in the world (e.g., "East Asia")
-  - Country name (e.g. "Japan")
-  - Timezone Identifier (e.g. "Asia/Tokyo")
