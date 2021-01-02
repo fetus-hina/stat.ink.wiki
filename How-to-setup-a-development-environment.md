@@ -14,8 +14,10 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 1. Install [Oracle VM VirtualBox](https://www.virtualbox.org/) or other virtual machine software.  
    [Oracle VM VirtualBox](https://www.virtualbox.org/) またはその他の仮想マシンソフトをインストールします。
 
-2. [Download Minimal ISO](https://www.centos.org/download/) from CentOS Website.  
-   CentOS ウェブサイトから [Minimal ISO をダウンロード](https://www.centos.org/download/)します。
+2. [Download Minimal ISO](https://www.centos.org/download/) (CentOS 7) from CentOS Website.  
+   Do NOT download CentOS 8/8-Stream. This guide and stat.ink app does not support them yet.  
+   CentOS ウェブサイトから CentOS 7 の [Minimal ISO をダウンロード](https://www.centos.org/download/)します。  
+   CentOS 8/8-Stream はダウンロードしないでください。このガイドや stat.ink アプリは EL 8 環境をサポートしていません。
 
 3. Run VirtualBox and create new virtual machine.  
    VirtualBox を実行し、仮想マシンを作成します。
@@ -26,7 +28,7 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
     - Memory/メモリ: 1024 MB
     - Disk/ディスク: Create new VDI/VDIを作成, 15 GB
 
-4. Start it and "insert" downloaded ISO file.  
+4. Start it and "insert" the ISO file you've downloaded.  
    作成した仮想マシンを実行し、ダウンロードしたISOファイルを「挿入」します。
 
 5. Choice "Install CentOS 7"  
@@ -56,7 +58,7 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
     - `# yum install -y https://rpms.remirepo.net/enterprise/remi-release-7.rpm`
     - `# yum-config-manager --enable remi-safe`
 
-4. Setup JP3CKI (AIZAWA Hina) RPM repository:  
+4. Setup JP3CKI RPM repository (The repository is maintained by the author, AIZAWA Hina):  
    JP3CKI RPM repository を設定します(作者の管理するRPMレポジトリです):
 
     - `# curl -sL https://rpm.fetus.jp/jp3cki.repo -o /etc/yum.repos.d/jp3cki.repo`
@@ -65,7 +67,7 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 5. Setup Node.JS RPM repository:  
    Node.JS のレポジトリを設定します:
 
-    - `# curl -fsL https://rpm.nodesource.com/setup_12.x | bash -`
+    - `# curl -fsL https://rpm.nodesource.com/setup_14.x | bash -`
 
 6. Setup PostgreSQL RPM repository:  
    PostgreSQL のレポジトリを設定します:
@@ -119,7 +121,7 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
    動作の確認を行います:
 
     - `$ php -v` (Should say "PHP 7.4.x (cli)" or something.)
-    - `$ node -v` (Should say "v12.x.x" or something.)
+    - `$ node -v` (Should say "v14.x.x" or something.)
     - `$ psql --version` (Should say "psql (PostgreSQL) 12.x" or something.)
 
 4. Clone stat.ink source:
