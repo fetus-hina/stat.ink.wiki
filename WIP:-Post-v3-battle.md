@@ -1,0 +1,60 @@
+for stat.ink API pro**fresh**ionals:
+
+Endpoint URL: `https://stat.ink/api/v3/battle`  
+Request Method: `POST` or `PUT`  
+Authorization: Required, HTTP Header bearer auth only  
+Content-Type: `application/x-msgpack`  
+
+| name | type | example | info |
+|-|-|-|-|
+|`test`|boolean|`"no"`|If `"yes"`, validation only|
+|`uuid`|uuid-string|`"ca1e4d9d-837f-4c16-853b-570bb1af2b2b"`| _Do not send at this time_ |
+|`lobby`|key-string|`"regular"`|one of `regular`, `bankara_challenge`, `bankara_open`, `private`|
+|`rule`|key-string|`"nawabari"`|one of `nawabari`, `area`, `hoko`, `yagura`, `asari`|
+|`stage`|key-string|`"yunohana"`| https://stat.ink/api-info/stage3 |
+|`weapon`|key-string|`"wakaba"`| https://stat.ink/api-info/weapon3 |
+|`result`|key-string|`"win"`|one of `win`, `lose`, `draw`|
+|`knockout`|boolean|`"no"`|for TW, set `null` or not sending|
+|`rank_in_team`|integer `[1, 4]`| `2` | position in scoreboard|
+|`kill`|integer `[0, 99]`| `2` | |
+|`assist`|integer `[0, 99]`| `3` | |
+|`kill_or_assist`|integer `[0, 99]`| `5` | equals to `kill` + `assist` if you know them |
+|`death`|integer `[0, 99]`| `4` | |
+|`special`|integer `[0, 99]`| `6` | use count |
+|`inked`|integer | `1000` | not including bonus |
+|`our_team_inked` | integer | `2000` | TW, not including bonus |
+|`their_team_inked` | integer | `1500` | TW, not including bonus |
+|`our_team_percent` | decimal `[0.0, 100.0]` | `55.5` | TW |
+|`their_team_percent` | decimal `[0.0, 100.0]` | `41.6` | TW |
+|`our_team_count` | integer `[0, 100]` | `100` | Anarchy |
+|`their_team_count` | integer `[0, 100]` | `5` | Anarchy |
+|`level_before`| integer | `10` | level ("ランク" in JA), before the battle |
+|`level_after`| integer | `11` | level ("ランク" in JA), after the battle |
+|`rank_before` | key-string | `"c+"` | one of `c-` ... `s+`, lowercase only, `/^[abcs][+-]?$/` except `s-` |
+|`rank_before_s_plus` | integer | `1` | S+ **_n_** |
+|`rank_before_exp` | integer | `100` | |
+|`rank_after` | key-string | | |
+|`rank_after_s_plus` | integer | | |
+|`rank_after_exp` | integer | | |
+|`cash_before` | integer | `10000` | | |
+|`cash_after` | integer | `11000` | | |
+|`note` | string | | public note |
+|`private_note` | string | | private note |
+|`link_url` | http-url-string | `https://example.com/` | IDN is not allowed, it will be public |
+|`agent` | string (1 ≦ length ≦ 64) | `"the super client"` | your client name * |
+|`agent_version` | string (1 ≦ length ≦ 255) | `"v1.0.0"` | its version * |
+|`automated` | boolean | `"yes"` | set `"yes"` if the client is operating in automatic mode |
+|`start_at` | unix-time | `1599577200` | the battle starts at |
+|`end_at` | unix-time | `1599577380` | the battle ends at |
+
+## types
+
+- boolean: `"yes"` or `"no"`. Be careful - it is not a native boolean type, it is a string.  
+  (Note: internally, it accepts native boolean value, but the MsgPack library does not support them.)
+- http-url-string: HTTP or HTTPS URL. IDN (Internationalized Domain Names) are not supported. It might work if Punycode encode is done on the client side.
+- unix-time: integer, **seconds** from 1970-01-01T00:00:00+00:00 without leap seconds. Be careful if the client using JavaScript -- its time unit is milliseconds, so it must be 1/1000.
+
+## agent
+
+The agent parameters must send both or omit both.  
+You cannot send only names.
