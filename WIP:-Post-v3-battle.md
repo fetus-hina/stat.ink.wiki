@@ -1,4 +1,4 @@
-for stat.ink API pro**fresh**ionals:
+not detailed, for stat.ink API pro**fresh**ionals:
 
 # Request
 Endpoint URL: `https://stat.ink/api/v3/battle`  
