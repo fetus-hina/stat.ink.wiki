@@ -1,5 +1,6 @@
 for stat.ink API pro**fresh**ionals:
 
+# Request
 Endpoint URL: `https://stat.ink/api/v3/battle`  
 Request Method: `POST` or `PUT`  
 Authorization: Required, HTTP Header bearer auth only  
@@ -58,3 +59,33 @@ Content-Type: `application/x-msgpack`
 
 The agent parameters must send both or omit both.  
 You cannot send only names.
+
+# Response
+
+## Successful (`test=yes`)
+
+Status: HTTP 200 OK  
+Content-Type: application/json  
+Content: `{"error": null}`
+
+See the `200`.
+
+## Failed (`test=yes`)
+
+Status: HTTP 400 Bad Request  
+Content-Type: application/json  
+Content: `{"error": { /* error information */ }}`
+
+## Successful (`test=no`)
+
+Status: HTTP 201 Created  
+Content-Type: application/json  
+Content: _The response body is a meaningless value at this time and will change in the future._  
+Headers:
+  - `Location`: Public URL, the user can access this URL to view the detail page.
+  - `X-Api-Location`: API URL
+  - `X-User-Screen-Name`: `@username` (without `@`)
+  - `X-Battle-ID`: Battle UUID
+
+If a battle with the same uuid parameter is submitted within 24 hours (not 1 day; DST related),
+it will not be created a duplicate data, but will return the same data as before.
