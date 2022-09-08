@@ -8,7 +8,7 @@ Content-Type: `application/x-msgpack`
 
 | name | type | example | info |
 |-|-|-|-|
-|`test`|boolean|`"no"`|If `"yes"`, validation only|
+|`test`|boolean|`"no"`|If `"yes"`, validation only. Defaults to `"no"` |
 |`uuid`|uuid-string|`"ca1e4d9d-837f-4c16-853b-570bb1af2b2b"`| _Do not send at this time_ |
 |`lobby`|key-string|`"regular"`|one of `regular`, `bankara_challenge`, `bankara_open`, `private`|
 |`rule`|key-string|`"nawabari"`|one of `nawabari`, `area`, `hoko`, `yagura`, `asari`|
@@ -54,6 +54,7 @@ Content-Type: `application/x-msgpack`
   (Note: internally, it accepts native boolean value, but the MsgPack library does not support them.)
 - http-url-string: HTTP or HTTPS URL. IDN (Internationalized Domain Names) are not supported. It might work if Punycode encode is done on the client side.
 - unix-time: integer, **seconds** from 1970-01-01T00:00:00+00:00 without leap seconds. Be careful if the client using JavaScript -- its time unit is milliseconds, so it must be 1/1000.
+- uuid-string: case insensitive string(lowercase recommended), `"00000000-0000-M000-N000-000000000000"` format, version 1, 3, 4 or 5 is required (M=1, 3, 4, 5). RFC 4122 variant is required (N=8, 9, a, b).
 
 ## agent
 
@@ -70,12 +71,6 @@ Content: `{"error": null}`
 
 See the `200`.
 
-## Failed (`test=yes`)
-
-Status: HTTP 400 Bad Request  
-Content-Type: application/json  
-Content: `{"error": { /* error information */ }}`
-
 ## Successful (`test=no`)
 
 Status: HTTP 201 Created  
@@ -89,3 +84,9 @@ Headers:
 
 If a battle with the same uuid parameter is submitted within 24 hours (not 1 day; DST related),
 it will not be created a duplicate data, but will return the same data as before.
+
+## Error (both `test=yes` and `test=no`)
+
+Status: HTTP 400 Bad Request  
+Content-Type: application/json  
+Content: `{"error": { /* error information */ }}`
