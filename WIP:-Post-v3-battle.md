@@ -10,10 +10,10 @@ Content-Type: `application/x-msgpack`
 |-|-|-|-|
 |`test`|boolean|`"no"`|If `"yes"`, validation only. Defaults to `"no"` |
 |`uuid`|uuid-string|`"ca1e4d9d-837f-4c16-853b-570bb1af2b2b"`| _Do not send at this time_ |
-|`lobby`|key-string|`"regular"`|one of `regular`, `bankara_challenge`, `bankara_open`, `private`|
-|`rule`|key-string|`"nawabari"`|one of `nawabari`, `area`, `hoko`, `yagura`, `asari`|
-|`stage`|key-string|`"yunohana"`| https://stat.ink/api-info/stage3 |
-|`weapon`|key-string|`"wakaba"`| https://stat.ink/api-info/weapon3 |
+|`lobby`|key-string|`"regular"`|one of `regular`, `bankara_challenge`, `bankara_open`, `private`<br>[JSON] https://stat.ink/api/v3/lobby |
+|`rule`|key-string|`"nawabari"`|one of `nawabari`, `area`, `hoko`, `yagura`, `asari`<br>[JSON] https://stat.ink/api/v3/rule |
+|`stage`|key-string|`"yunohana"`| https://stat.ink/api-info/stage3<br>[JSON] https://stat.ink/api/v3/stage |
+|`weapon`|key-string|`"wakaba"`| https://stat.ink/api-info/weapon3<br>[JSON] https://stat.ink/api/v3/weapon |
 |`result`|key-string|`"win"`|one of `win`, `lose`, `draw`|
 |`knockout`|boolean|`"no"`|for TW, set `null` or not sending|
 |`rank_in_team`|integer `[1, 4]`| `2` | position in scoreboard|
@@ -31,8 +31,8 @@ Content-Type: `application/x-msgpack`
 |`their_team_count` | integer `[0, 100]` | `5` | Anarchy |
 |`level_before`| integer | `10` | level ("ランク" in JA), before the battle |
 |`level_after`| integer | `11` | level ("ランク" in JA), after the battle |
-|`rank_before` | key-string | `"c+"` | one of `c-` ... `s+`, lowercase only, `/^[abcs][+-]?$/` except `s-` |
-|`rank_before_s_plus` | integer | `1` | S+ **_n_** |
+|`rank_before` | key-string | `"c+"` | one of `c-` ... `s+`, lowercase only<br>`/^[abcs][+-]?$/` except `s-`<br>[JSON] https://stat.ink/api/v3/rank |
+|`rank_before_s_plus` | integer | `1` | S+ **_n_**.<br>i.e., <code>42</code> for S+ 42 |
 |`rank_before_exp` | integer | `100` | |
 |`rank_after` | key-string | | |
 |`rank_after_s_plus` | integer | | |
@@ -43,7 +43,7 @@ Content-Type: `application/x-msgpack`
 |`private_note` | string | | private note |
 |`link_url` | http-url-string | `https://example.com/` | IDN is not allowed, it will be public |
 |`agent` | string (1 ≦ length ≦ 64) | `"the super client"` | your client name * |
-|`agent_version` | string (1 ≦ length ≦ 255) | `"v1.0.0"` | its version * |
+|`agent_version` | string (1 ≦ length ≦ 255) | `"v1.0.0"` | its version *<br>Stat.ink don't care the value of this entry. You can send any information to identify the version. **Be careful not to be too verbose about the user.** Maximum possible information would be OS type ("Windows", "macOS"), browser type ("Chrome", "Firefox"), and/or architecture type ("x64", "ARM").  |
 |`automated` | boolean | `"yes"` | set `"yes"` if the client is operating in automatic mode |
 |`start_at` | unix-time | `1599577200` | the battle starts at |
 |`end_at` | unix-time | `1599577380` | the battle ends at |
