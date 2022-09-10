@@ -80,7 +80,7 @@ Headers:
   - `Location`: Public URL, the user can access this URL to view the detail page.
   - `X-Api-Location`: API URL
   - `X-User-Screen-Name`: `@username` (without `@`)
-  - `X-Battle-ID`: Battle UUID
+  - `X-Battle-ID`: Battle UUID (The **ID assigned by the server** is set, which is **different from the parameter**.)
 
 If a battle with the same uuid parameter is submitted within 24 hours (not 1 day; DST related),
 it will not be created a duplicate data, but will return the same data as before.
