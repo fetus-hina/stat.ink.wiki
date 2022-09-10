@@ -43,7 +43,7 @@ Content-Type: `application/x-msgpack`
 |`private_note` | string | | private note |
 |`link_url` | http-url-string | `https://example.com/` | IDN is not allowed, it will be public |
 |`agent` | string (1 ≦ length ≦ 64) | `"the super client"` | your client name * |
-|`agent_version` | string (1 ≦ length ≦ 255) | `"v1.0.0"` | its version *<br>Stat.ink don't care the value of this entry. You can send any information to identify the version. **Be careful not to be too verbose about the user.** Maximum possible information would be OS type ("Windows", "macOS"), browser type ("Chrome", "Firefox"), and/or architecture type ("x64", "ARM").  |
+|`agent_version` | string (1 ≦ length ≦ 255) | `"v1.0.0"` | its version *<br>Stat.ink doesn't care the value of this entry. You can send any information to identify the version. **Be careful not to be too verbose about the user.** Maximum possible information would be OS type ("Windows", "macOS"), browser type ("Chrome", "Firefox"), and/or architecture type ("x64", "ARM").  |
 |`automated` | boolean | `"yes"` | set `"yes"` if the client is operating in automatic mode |
 |`start_at` | unix-time | `1599577200` | the battle starts at |
 |`end_at` | unix-time | `1599577380` | the battle ends at |
