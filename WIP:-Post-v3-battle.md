@@ -75,7 +75,7 @@ See the `200`.
 
 Status: HTTP 201 Created  
 Content-Type: application/json  
-Content: _The response body is a meaningless value at this time and will change in the future._  
+Content: See example below
 Headers:
   - `Location`: Public URL, the user can access this URL to view the detail page.
   - `X-Api-Location`: API URL
@@ -84,6 +84,161 @@ Headers:
 
 If a battle with the same uuid parameter is submitted within 24 hours (not 1 day; DST related),
 it will not be created a duplicate data, but will return the same data as before.
+
+### Example of result
+
+- You should **not** expect order.
+- You should **not** expect JSON to be **pretty printed**.
+- You should **not** expect the time zone is **UTC**.
+- You should expect that most values **can be null**.
+- You should expect that keys not listed will be present.
+
+```js
+{
+    "id": "8896383c-b02c-4a48-9501-a7e481118b8d",
+    "user": {
+        "id": 1,
+        "name": "ひな",
+        "screen_name": "fetus_hina",
+        "url": "https://stat.ink/@fetus_hina"
+    },
+    "lobby": {
+        "key": "regular",
+        "name": {
+            "en_US": "Regular Battle",
+            "ja_JP": "レギュラーマッチ"
+        }
+    },
+    "rule": {
+        "key": "nawabari",
+        "name": {
+            "en_US": "Turf War",
+            "ja_JP": "ナワバリバトル"
+        },
+        "short_name": {
+            "en_US": "TW",
+            "ja_JP": "ナワバリ"
+        }
+    },
+    "stage": {
+        "key": "namero",
+        "aliases": [
+            "metalworks",
+            "mincemeat_metalworks"
+        ],
+        "name": {
+            "en_US": "Mincemeat Metalworks",
+            "ja_JP": "ナメロウ金属"
+        },
+        "short_name": {
+            "en_US": "Metalworks",
+            "ja_JP": "ナメロウ"
+        },
+        "area": null,
+        "release_at": {
+            "time": 1662649200,
+            "iso8601": "2022-09-08T15:00:00+00:00"
+        }
+    },
+    "weapon": {
+        "key": "hokusai",
+        "aliases": [
+            "octobrush",
+            "1110"
+        ],
+        "type": {
+            "key": "brush",
+            "aliases": [],
+            "name": {
+                "en_US": "Brushes",
+                "ja_JP": "フデ"
+            }
+        },
+        "name": {
+            "en_US": "Octobrush",
+            "ja_JP": "ホクサイ"
+        },
+        "main": "hokusai",
+        "sub": {
+            "key": "kyubanbomb",
+            "aliases": [],
+            "name": {
+                "en_US": "Suction Bomb",
+                "ja_JP": "キューバンボム"
+            }
+        },
+        "special": {
+            "key": "shokuwander",
+            "aliases": [],
+            "name": {
+                "en_US": "Zipcaster",
+                "ja_JP": "ショクワンダー"
+            }
+        },
+        "reskin_of": "hokusai"
+    },
+    "result": "win",
+    "knockout": null,
+    "rank_in_team": 2,
+    "kill": 4,
+    "assist": 2,
+    "death": 3,
+    "special": 5,
+    "inked": 1024,
+    "our_team_inked": 8192,
+    "their_team_inked": 7000,
+    "our_team_percent": null,
+    "their_team_percent": null,
+    "our_team_count": null,
+    "their_team_count": null,
+    "level_before": 2,
+    "level_after": 3,
+    "rank_before": null,
+    "rank_before_s_plus": null,
+    "rank_before_exp": null,
+    "rank_after": null,
+    "rank_after_s_plus": null,
+    "rank_after_exp": null,
+    "cash_before": 123,
+    "cash_after": 150,
+    "note": "note",
+    "private_note": "private_note",
+    "link_url": "https://example.com/",
+    "game_version": {
+        "tag": "1.1.0",
+        "name": {
+            "en_US": "v1.1.0",
+            "ja_JP": "v1.1.0"
+        },
+        "release_at": {
+            "time": 1661990400,
+            "iso8601": "2022-09-01T00:00:00+00:00"
+        }
+    },
+    "user_agent": {
+        "name": "dev",
+        "version": "1.2.3"
+    },
+    "automated": true,
+    "start_at": {
+        "time": 1662872857,
+        "iso8601": "2022-09-11T05:07:37+00:00"
+    },
+    "end_at": {
+        "time": 1662873037,
+        "iso8601": "2022-09-11T05:10:37+00:00"
+    },
+    "period": {
+        "period": 230954,
+        "from": "2022-09-11T04:00:00+00:00",
+        "to": "2022-09-11T06:00:00+00:00"
+    },
+    "created_at": {
+        "time": 1662873038,
+        "iso8601": "2022-09-11T05:10:38+00:00"
+    }
+}
+```
 
 ## Error (both `test=yes` and `test=no`)
 
