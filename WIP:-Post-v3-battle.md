@@ -10,6 +10,9 @@ Content-Type: `application/x-msgpack`
 |-|-|-|-|
 |`test`|boolean|`"no"`|If `"yes"`, validation only. Defaults to `"no"` |
 |`uuid`|uuid-string|`"ca1e4d9d-837f-4c16-853b-570bb1af2b2b"`| _Do not send at this time_ |
+|`image_judge`| image | | a screenshot image of Judd (referee) and teams' pts |
+|`image_result` | image | | a screenshot image of scoreboard (8 players shown) |
+|`image_gear` | image | | a screenshot image of user's gears |
 |`lobby`|key-string|`"regular"`|one of `regular`, `bankara_challenge`, `bankara_open`, `private`<br>[JSON] https://stat.ink/api/v3/lobby |
 |`rule`|key-string|`"nawabari"`|one of `nawabari`(TW), `area`(SZ), `hoko`(RM), `yagura`(TC), `asari`(CB)<br>[JSON] https://stat.ink/api/v3/rule |
 |`stage`|key-string|`"yunohana"`| https://stat.ink/api-info/stage3<br>[JSON] https://stat.ink/api/v3/stage |
@@ -55,6 +58,11 @@ Content-Type: `application/x-msgpack`
 - http-url-string: HTTP or HTTPS URL. IDN (Internationalized Domain Names) are not supported. It might work if Punycode encode is done on the client side.
 - unix-time: integer, **seconds** from 1970-01-01T00:00:00+00:00 without leap seconds. Be careful if the client using JavaScript -- its time unit is milliseconds, so it must be 1/1000.
 - uuid-string: case insensitive string(lowercase recommended), `"00000000-0000-M000-N000-000000000000"` format, version 1, 3, 4 or 5 is required (M=1, 3, 4, 5). RFC 4122 variant is required (N=8, 9, a, b).
+- image: send image binary as binary-string.
+  - filesize limit: up to 3 mebibytes (MiB)
+  - width: 100 ≦ width ≦ 3840 (typ. 1280 or 1920)
+  - height: 100 ≦ height ≦ 2160 (typ. 720 or 1080)
+  - format: JPEG or PNG
 
 ## agent
 
@@ -95,7 +103,13 @@ it will not be created a duplicate data, but will return the same data as before
 
 ```js
 {
-    "id": "8896383c-b02c-4a48-9501-a7e481118b8d",
+    "id": "00f321a8-4ce7-458c-8fd5-68c82242afe2",
+    "url": "https://stat.ink/@fetus_hina/spl3/00f321a8-4ce7-458c-8fd5-68c82242afe2",
+    "images": {
+        "judge": "https://img.stat.ink/spl3/a7/a7e83f69-61b6-42f1-88b2-546ebf3ac28c.jpg",
+        "results": "https://img.stat.ink/spl3/5e/5efbead2-e301-452d-8102-25be12daf6ae.jpg",
+        "gear": "https://img.stat.ink/spl3/2b/2b7f5706-a1db-433a-a08c-378bd25330cc.jpg"
+    },
     "user": {
         "id": 1,
         "name": "ひな",
@@ -221,21 +235,21 @@ it will not be created a duplicate data, but will return the same data as before
     },
     "automated": true,
     "start_at": {
-        "time": 1662872857,
-        "iso8601": "2022-09-11T05:07:37+00:00"
+        "time": 1662928555,
+        "iso8601": "2022-09-11T20:35:55+00:00"
     },
     "end_at": {
-        "time": 1662873037,
-        "iso8601": "2022-09-11T05:10:37+00:00"
+        "time": 1662928735,
+        "iso8601": "2022-09-11T20:38:55+00:00"
     },
     "period": {
-        "period": 230954,
-        "from": "2022-09-11T04:00:00+00:00",
-        "to": "2022-09-11T06:00:00+00:00"
+        "period": 230962,
+        "from": "2022-09-11T20:00:00+00:00",
+        "to": "2022-09-11T22:00:00+00:00"
     },
     "created_at": {
-        "time": 1662873038,
-        "iso8601": "2022-09-11T05:10:38+00:00"
+        "time": 1662928736,
+        "iso8601": "2022-09-11T20:38:56+00:00"
     }
 }
 ```
