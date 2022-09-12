@@ -42,6 +42,8 @@ Content-Type: `application/x-msgpack`
 |`rank_after_exp` | integer | | |
 |`cash_before` | integer | `10000` | | |
 |`cash_after` | integer | `11000` | | |
+|`our_team_players` | array of [player struct](#player-structure) | `[{...},{...},{...},{...}]` | Good guys scoreboard data (1-4 elements) |
+|`their_team_players` | array of player struct | | Bad guys scoreboard data (1-4 elements) |
 |`note` | string | | public note |
 |`private_note` | string | | private note |
 |`link_url` | http-url-string | `https://example.com/` | IDN is not allowed, it will be public |
@@ -51,7 +53,29 @@ Content-Type: `application/x-msgpack`
 |`start_at` | unix-time | `1599577200` | the battle starts at |
 |`end_at` | unix-time | `1599577380` | the battle ends at |
 
+## player structure
+
+- For the player themselves, the same data will be sent twice in the main structure and this player structure.
+- See above for description of duplicate items such as `kill`.
+
+| name | type | example | info |
+|-|-|-|-|
+| `me` | boolean | `"yes"` | set `"yes"` if the player is "current" user. otherwise, set `"no"`. |
+| `rank_in_team` | integer `[1, 4]` | `1` | position in scoreboard |
+| `name` | string (1 ≦ length ≦ 10) | `"なぎさのこあくま"` | the player's name |
+| `number` | integer `[0, 9999]` | `1112` | `#1112` in splashtag |
+| `weapon` | key-string | `"dynamo"` | |
+| `inked` | integer | `903` | not including bonus |
+| `kill` | integer | `3` | |
+| `assist` | integer | `0` | |
+| `kill_or_assist` | integer | `3` | |
+| `death` | integer | `5` | |
+| `special` | integer | `1` | |
+| `disconnected` | boolean | `"no"` | set `"yes"` if the player disconnected. otherwise, set `"no"`.
+
 ## types
+
+- range (like `[1, 4]`): See [this](https://en.wikipedia.org/wiki/Interval_(mathematics))
 
 - boolean: `"yes"` or `"no"`. Be careful - it is not a native boolean type, it is a string.  
   (Note: internally, it accepts native boolean value, but the MsgPack library does not support them.)
