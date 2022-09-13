@@ -67,7 +67,7 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 5. Setup Node.JS RPM repository:  
    Node.JS のレポジトリを設定します:
 
-    - `# curl -fsL https://rpm.nodesource.com/setup_14.x | bash -`
+    - `# curl -fsL https://rpm.nodesource.com/setup_16.x | bash -`
 
 6. Setup PostgreSQL RPM repository:  
    PostgreSQL のレポジトリを設定します:
@@ -121,7 +121,7 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
    動作の確認を行います:
 
     - `$ php -v` (Should say "PHP 7.4.x (cli)" or something.)
-    - `$ node -v` (Should say "v14.x.x" or something.)
+    - `$ node -v` (Should say "v16.x.x" or something.)
     - `$ psql --version` (Should say "psql (PostgreSQL) 12.x" or something.)
 
 4. Clone stat.ink source:
