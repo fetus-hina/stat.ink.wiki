@@ -127,12 +127,12 @@ it will not be created a duplicate data, but will return the same data as before
 
 ```js
 {
-    "id": "00f321a8-4ce7-458c-8fd5-68c82242afe2",
-    "url": "https://stat.ink/@fetus_hina/spl3/00f321a8-4ce7-458c-8fd5-68c82242afe2",
+    "id": "c0c603c4-54b2-41f5-b0a9-b609c7d0efb7",
+    "url": "https://stat.ink/@fetus_hina/spl3/c0c603c4-54b2-41f5-b0a9-b609c7d0efb7",
     "images": {
-        "judge": "https://img.stat.ink/spl3/a7/a7e83f69-61b6-42f1-88b2-546ebf3ac28c.jpg",
-        "results": "https://img.stat.ink/spl3/5e/5efbead2-e301-452d-8102-25be12daf6ae.jpg",
-        "gear": "https://img.stat.ink/spl3/2b/2b7f5706-a1db-433a-a08c-378bd25330cc.jpg"
+        "judge": "https://img.stat.ink/spl3/73/738878df-e503-4dfe-bcb2-522b1e9a6c26.jpg",
+        "results": "https://img.stat.ink/spl3/85/8583e27e-5d37-4822-b3ec-29bb29c773cd.jpg",
+        "gear": "https://img.stat.ink/spl3/a3/a3ec4f71-e8c6-4627-9a88-e799408bebb1.jpg"
     },
     "user": {
         "id": 1,
@@ -141,36 +141,36 @@ it will not be created a duplicate data, but will return the same data as before
         "url": "https://stat.ink/@fetus_hina"
     },
     "lobby": {
-        "key": "regular",
+        "key": "bankara_open",
         "name": {
-            "en_US": "Regular Battle",
-            "ja_JP": "レギュラーマッチ"
+            "en_US": "Anarchy Battle (Open)",
+            "ja_JP": "バンカラマッチ (オープン)"
         }
     },
     "rule": {
-        "key": "nawabari",
+        "key": "hoko",
         "name": {
-            "en_US": "Turf War",
-            "ja_JP": "ナワバリバトル"
+            "en_US": "Rainmaker",
+            "ja_JP": "ガチホコバトル"
         },
         "short_name": {
-            "en_US": "TW",
-            "ja_JP": "ナワバリ"
+            "en_US": "RM",
+            "ja_JP": "ホコ"
         }
     },
     "stage": {
-        "key": "namero",
+        "key": "sumeshi",
         "aliases": [
-            "metalworks",
-            "mincemeat_metalworks"
+            "wahoo_world",
+            "world"
         ],
         "name": {
-            "en_US": "Mincemeat Metalworks",
-            "ja_JP": "ナメロウ金属"
+            "en_US": "Wahoo World",
+            "ja_JP": "スメーシーワールド"
         },
         "short_name": {
-            "en_US": "Metalworks",
-            "ja_JP": "ナメロウ"
+            "en_US": "World",
+            "ja_JP": "スメーシー"
         },
         "area": null,
         "release_at": {
@@ -179,66 +179,471 @@ it will not be created a duplicate data, but will return the same data as before
         }
     },
     "weapon": {
-        "key": "hokusai",
+        "key": "dynamo",
         "aliases": [
-            "octobrush",
-            "1110"
+            "dynamo_roller",
+            "1020"
         ],
         "type": {
-            "key": "brush",
+            "key": "roller",
             "aliases": [],
             "name": {
-                "en_US": "Brushes",
-                "ja_JP": "フデ"
+                "en_US": "Rollers",
+                "ja_JP": "ローラー"
             }
         },
         "name": {
-            "en_US": "Octobrush",
-            "ja_JP": "ホクサイ"
+            "en_US": "Dynamo Roller",
+            "ja_JP": "ダイナモローラー"
         },
-        "main": "hokusai",
+        "main": "dynamo",
         "sub": {
-            "key": "kyubanbomb",
+            "key": "sprinkler",
             "aliases": [],
             "name": {
-                "en_US": "Suction Bomb",
-                "ja_JP": "キューバンボム"
+                "en_US": "Sprinkler",
+                "ja_JP": "スプリンクラー"
             }
         },
         "special": {
-            "key": "shokuwander",
+            "key": "energystand",
             "aliases": [],
             "name": {
-                "en_US": "Zipcaster",
-                "ja_JP": "ショクワンダー"
+                "en_US": "Tacticooler",
+                "ja_JP": "エナジースタンド"
             }
         },
-        "reskin_of": "hokusai"
+        "reskin_of": "dynamo"
     },
     "result": "win",
-    "knockout": null,
-    "rank_in_team": 2,
-    "kill": 4,
-    "assist": 2,
-    "death": 3,
-    "special": 5,
-    "inked": 1024,
-    "our_team_inked": 8192,
-    "their_team_inked": 7000,
+    "knockout": false,
+    "rank_in_team": 3,
+    "kill": 14,
+    "assist": 3,
+    "kill_or_assist": 17,
+    "death": 9,
+    "special": 3,
+    "inked": 1195,
+    "our_team_inked": null,
+    "their_team_inked": null,
     "our_team_percent": null,
     "their_team_percent": null,
-    "our_team_count": null,
-    "their_team_count": null,
-    "level_before": 2,
-    "level_after": 3,
+    "our_team_count": 57,
+    "their_team_count": 25,
+    "level_before": null,
+    "level_after": null,
     "rank_before": null,
     "rank_before_s_plus": null,
     "rank_before_exp": null,
     "rank_after": null,
     "rank_after_s_plus": null,
     "rank_after_exp": null,
-    "cash_before": 123,
-    "cash_after": 150,
+    "cash_before": null,
+    "cash_after": null,
+    "our_team_members": [
+        {
+            "me": false,
+            "rank_in_team": 1,
+            "name": "Player",
+            "number": 4822,
+            "weapon": {
+                "key": "sshooter",
+                "aliases": [
+                    "splattershot",
+                    "40"
+                ],
+                "type": {
+                    "key": "shooter",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Shooters",
+                        "ja_JP": "シューター"
+                    }
+                },
+                "name": {
+                    "en_US": "Splattershot",
+                    "ja_JP": "スプラシューター"
+                },
+                "main": "sshooter",
+                "sub": {
+                    "key": "kyubanbomb",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Suction Bomb",
+                        "ja_JP": "キューバンボム"
+                    }
+                },
+                "special": {
+                    "key": "ultrashot",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Trizooka",
+                        "ja_JP": "ウルトラショット"
+                    }
+                },
+                "reskin_of": "sshooter"
+            },
+            "kill": 16,
+            "assist": 1,
+            "kill_or_assist": 17,
+            "death": 6,
+            "special": 3,
+            "inked": 1019,
+            "disconnected": false
+        },
+        {
+            "me": false,
+            "rank_in_team": 2,
+            "name": "Player",
+            "number": 2720,
+            "weapon": {
+                "key": "nzap85",
+                "aliases": [
+                    "n_zap_85",
+                    "60"
+                ],
+                "type": {
+                    "key": "shooter",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Shooters",
+                        "ja_JP": "シューター"
+                    }
+                },
+                "name": {
+                    "en_US": "N-ZAP '85",
+                    "ja_JP": "N-ZAP85"
+                },
+                "main": "nzap85",
+                "sub": {
+                    "key": "kyubanbomb",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Suction Bomb",
+                        "ja_JP": "キューバンボム"
+                    }
+                },
+                "special": {
+                    "key": "energystand",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Tacticooler",
+                        "ja_JP": "エナジースタンド"
+                    }
+                },
+                "reskin_of": "nzap85"
+            },
+            "kill": 0,
+            "assist": 5,
+            "kill_or_assist": 5,
+            "death": 7,
+            "special": 1,
+            "inked": 917,
+            "disconnected": false
+        },
+        {
+            "me": true,
+            "rank_in_team": 3,
+            "name": "なぎさのこあくま",
+            "number": 1112,
+            "weapon": {
+                "key": "dynamo",
+                "aliases": [
+                    "dynamo_roller",
+                    "1020"
+                ],
+                "type": {
+                    "key": "roller",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Rollers",
+                        "ja_JP": "ローラー"
+                    }
+                },
+                "name": {
+                    "en_US": "Dynamo Roller",
+                    "ja_JP": "ダイナモローラー"
+                },
+                "main": "dynamo",
+                "sub": {
+                    "key": "sprinkler",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Sprinkler",
+                        "ja_JP": "スプリンクラー"
+                    }
+                },
+                "special": {
+                    "key": "energystand",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Tacticooler",
+                        "ja_JP": "エナジースタンド"
+                    }
+                },
+                "reskin_of": "dynamo"
+            },
+            "kill": 14,
+            "assist": 3,
+            "kill_or_assist": 17,
+            "death": 9,
+            "special": 3,
+            "inked": 1195,
+            "disconnected": false
+        },
+        {
+            "me": false,
+            "rank_in_team": 4,
+            "name": "Player",
+            "number": 2865,
+            "weapon": {
+                "key": "tristringer",
+                "aliases": [
+                    "tri_stringer",
+                    "7010"
+                ],
+                "type": {
+                    "key": "stringer",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Stringers",
+                        "ja_JP": "ストリンガー"
+                    }
+                },
+                "name": {
+                    "en_US": "Tri-Stringer",
+                    "ja_JP": "トライストリンガー"
+                },
+                "main": "tristringer",
+                "sub": {
+                    "key": "poisonmist",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Toxic Mist",
+                        "ja_JP": "ポイズンミスト"
+                    }
+                },
+                "special": {
+                    "key": "megaphone51",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Killer Wail 5.1",
+                        "ja_JP": "メガホンレーザー5.1ch"
+                    }
+                },
+                "reskin_of": "tristringer"
+            },
+            "kill": 9,
+            "assist": 4,
+            "kill_or_assist": 13,
+            "death": 4,
+            "special": 4,
+            "inked": 1205,
+            "disconnected": false
+        }
+    ],
+    "their_team_members": [
+        {
+            "me": false,
+            "rank_in_team": 1,
+            "name": "Player",
+            "number": 4822,
+            "weapon": {
+                "key": "sshooter",
+                "aliases": [
+                    "splattershot",
+                    "40"
+                ],
+                "type": {
+                    "key": "shooter",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Shooters",
+                        "ja_JP": "シューター"
+                    }
+                },
+                "name": {
+                    "en_US": "Splattershot",
+                    "ja_JP": "スプラシューター"
+                },
+                "main": "sshooter",
+                "sub": {
+                    "key": "kyubanbomb",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Suction Bomb",
+                        "ja_JP": "キューバンボム"
+                    }
+                },
+                "special": {
+                    "key": "ultrashot",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Trizooka",
+                        "ja_JP": "ウルトラショット"
+                    }
+                },
+                "reskin_of": "sshooter"
+            },
+            "kill": 16,
+            "assist": 1,
+            "kill_or_assist": 17,
+            "death": 6,
+            "special": 3,
+            "inked": 1019,
+            "disconnected": false
+        },
+        {
+            "me": false,
+            "rank_in_team": 2,
+            "name": "Player",
+            "number": 2720,
+            "weapon": {
+                "key": "nzap85",
+                "aliases": [
+                    "n_zap_85",
+                    "60"
+                ],
+                "type": {
+                    "key": "shooter",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Shooters",
+                        "ja_JP": "シューター"
+                    }
+                },
+                "name": {
+                    "en_US": "N-ZAP '85",
+                    "ja_JP": "N-ZAP85"
+                },
+                "main": "nzap85",
+                "sub": {
+                    "key": "kyubanbomb",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Suction Bomb",
+                        "ja_JP": "キューバンボム"
+                    }
+                },
+                "special": {
+                    "key": "energystand",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Tacticooler",
+                        "ja_JP": "エナジースタンド"
+                    }
+                },
+                "reskin_of": "nzap85"
+            },
+            "kill": 0,
+            "assist": 5,
+            "kill_or_assist": 5,
+            "death": 7,
+            "special": 1,
+            "inked": 917,
+            "disconnected": false
+        },
+        {
+            "me": true,
+            "rank_in_team": 3,
+            "name": "なぎさのこあくま",
+            "number": 1112,
+            "weapon": {
+                "key": "dynamo",
+                "aliases": [
+                    "dynamo_roller",
+                    "1020"
+                ],
+                "type": {
+                    "key": "roller",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Rollers",
+                        "ja_JP": "ローラー"
+                    }
+                },
+                "name": {
+                    "en_US": "Dynamo Roller",
+                    "ja_JP": "ダイナモローラー"
+                },
+                "main": "dynamo",
+                "sub": {
+                    "key": "sprinkler",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Sprinkler",
+                        "ja_JP": "スプリンクラー"
+                    }
+                },
+                "special": {
+                    "key": "energystand",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Tacticooler",
+                        "ja_JP": "エナジースタンド"
+                    }
+                },
+                "reskin_of": "dynamo"
+            },
+            "kill": 14,
+            "assist": 3,
+            "kill_or_assist": 17,
+            "death": 9,
+            "special": 3,
+            "inked": 1195,
+            "disconnected": false
+        },
+        {
+            "me": false,
+            "rank_in_team": 4,
+            "name": "Player",
+            "number": 2865,
+            "weapon": {
+                "key": "tristringer",
+                "aliases": [
+                    "tri_stringer",
+                    "7010"
+                ],
+                "type": {
+                    "key": "stringer",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Stringers",
+                        "ja_JP": "ストリンガー"
+                    }
+                },
+                "name": {
+                    "en_US": "Tri-Stringer",
+                    "ja_JP": "トライストリンガー"
+                },
+                "main": "tristringer",
+                "sub": {
+                    "key": "poisonmist",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Toxic Mist",
+                        "ja_JP": "ポイズンミスト"
+                    }
+                },
+                "special": {
+                    "key": "megaphone51",
+                    "aliases": [],
+                    "name": {
+                        "en_US": "Killer Wail 5.1",
+                        "ja_JP": "メガホンレーザー5.1ch"
+                    }
+                },
+                "reskin_of": "tristringer"
+            },
+            "kill": 9,
+            "assist": 4,
+            "kill_or_assist": 13,
+            "death": 4,
+            "special": 4,
+            "inked": 1205,
+            "disconnected": false
+        }
+    ],
     "note": "note",
     "private_note": "private_note",
     "link_url": "https://example.com/",
@@ -259,21 +664,21 @@ it will not be created a duplicate data, but will return the same data as before
     },
     "automated": true,
     "start_at": {
-        "time": 1662928555,
-        "iso8601": "2022-09-11T20:35:55+00:00"
+        "time": 1663034025,
+        "iso8601": "2022-09-13T01:53:45+00:00"
     },
     "end_at": {
-        "time": 1662928735,
-        "iso8601": "2022-09-11T20:38:55+00:00"
+        "time": 1663034325,
+        "iso8601": "2022-09-13T01:58:45+00:00"
     },
     "period": {
-        "period": 230962,
-        "from": "2022-09-11T20:00:00+00:00",
-        "to": "2022-09-11T22:00:00+00:00"
+        "period": 230976,
+        "from": "2022-09-13T00:00:00+00:00",
+        "to": "2022-09-13T02:00:00+00:00"
     },
     "created_at": {
-        "time": 1662928736,
-        "iso8601": "2022-09-11T20:38:56+00:00"
+        "time": 1663034326,
+        "iso8601": "2022-09-13T01:58:46+00:00"
     }
 }
 ```
