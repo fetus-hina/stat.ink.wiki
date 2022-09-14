@@ -64,7 +64,7 @@ Content-Type: `application/x-msgpack`
 | `rank_in_team` | integer `[1, 4]` | `1` | position in scoreboard |
 | `name` | string (1 ≦ length ≦ 10) | `"なぎさのこあくま"` | the player's name |
 | `number` | integer `[0, 9999]` | `1112` | `#1112` in splashtag |
-| `splashtag_title` | string | `"バンカラな若者"` | (not impl. yet) title in splashtag, localized & joined |
+| `splashtag_title` | string | `"アゲアゲのルーキー"` | (not impl. yet) title in splashtag, localized & joined |
 | `weapon` | key-string | `"dynamo"` | |
 | `inked` | integer | `903` | not including bonus |
 | `kill` | integer | `3` | |
@@ -73,6 +73,9 @@ Content-Type: `application/x-msgpack`
 | `death` | integer | `5` | |
 | `special` | integer | `1` | |
 | `disconnected` | boolean | `"no"` | set `"yes"` if the player disconnected. otherwise, set `"no"`.
+
+![image](https://user-images.githubusercontent.com/848666/190267425-f636a9c2-1713-4ff2-a13d-d73a895047d2.png)
+
 
 ## types
 
