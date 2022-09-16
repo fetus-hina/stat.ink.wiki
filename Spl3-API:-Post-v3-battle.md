@@ -131,12 +131,12 @@ it will not be created a duplicate data, but will return the same data as before
 
 ```js
 {
-    "id": "c0c603c4-54b2-41f5-b0a9-b609c7d0efb7",
-    "url": "https://stat.ink/@fetus_hina/spl3/c0c603c4-54b2-41f5-b0a9-b609c7d0efb7",
+    "id": "44bc8e79-cbc2-4de5-a1c3-a17936ab1a5c",
+    "url": "https://stat.ink/@fetus_hina/spl3/44bc8e79-cbc2-4de5-a1c3-a17936ab1a5c",
     "images": {
-        "judge": "https://img.stat.ink/spl3/73/738878df-e503-4dfe-bcb2-522b1e9a6c26.jpg",
-        "results": "https://img.stat.ink/spl3/85/8583e27e-5d37-4822-b3ec-29bb29c773cd.jpg",
-        "gear": "https://img.stat.ink/spl3/a3/a3ec4f71-e8c6-4627-9a88-e799408bebb1.jpg"
+        "judge": "https://img.stat.ink/spl3/f1/f1e0cab7-8543-4ab5-8aa4-58c9a4b78bb1.jpg",
+        "results": "https://img.stat.ink/spl3/8f/8f157c67-6dac-4ada-a4ca-a07a33c481d9.jpg",
+        "gear": "https://img.stat.ink/spl3/0b/0b33ea0d-0951-4b93-ab2a-c999cd7a1065.jpg"
     },
     "user": {
         "id": 1,
@@ -250,6 +250,7 @@ it will not be created a duplicate data, but will return the same data as before
             "rank_in_team": 1,
             "name": "Player",
             "number": 4822,
+            "splashtag_title": "自称若者",
             "weapon": {
                 "key": "sshooter",
                 "aliases": [
@@ -300,6 +301,7 @@ it will not be created a duplicate data, but will return the same data as before
             "rank_in_team": 2,
             "name": "Player",
             "number": 2720,
+            "splashtag_title": "スライドするフリーランス",
             "weapon": {
                 "key": "nzap85",
                 "aliases": [
@@ -350,6 +352,7 @@ it will not be created a duplicate data, but will return the same data as before
             "rank_in_team": 3,
             "name": "なぎさのこあくま",
             "number": 1112,
+            "splashtag_title": "アゲアゲのルーキー",
             "weapon": {
                 "key": "dynamo",
                 "aliases": [
@@ -400,6 +403,7 @@ it will not be created a duplicate data, but will return the same data as before
             "rank_in_team": 4,
             "name": "Player",
             "number": 2865,
+            "splashtag_title": "データで戦うプログラマー",
             "weapon": {
                 "key": "tristringer",
                 "aliases": [
@@ -452,6 +456,7 @@ it will not be created a duplicate data, but will return the same data as before
             "rank_in_team": 1,
             "name": "Player",
             "number": 4822,
+            "splashtag_title": "自称若者",
             "weapon": {
                 "key": "sshooter",
                 "aliases": [
@@ -502,6 +507,7 @@ it will not be created a duplicate data, but will return the same data as before
             "rank_in_team": 2,
             "name": "Player",
             "number": 2720,
+            "splashtag_title": "スライドするフリーランス",
             "weapon": {
                 "key": "nzap85",
                 "aliases": [
@@ -552,6 +558,7 @@ it will not be created a duplicate data, but will return the same data as before
             "rank_in_team": 3,
             "name": "なぎさのこあくま",
             "number": 1112,
+            "splashtag_title": "アゲアゲのルーキー",
             "weapon": {
                 "key": "dynamo",
                 "aliases": [
@@ -602,6 +609,7 @@ it will not be created a duplicate data, but will return the same data as before
             "rank_in_team": 4,
             "name": "Player",
             "number": 2865,
+            "splashtag_title": "データで戦うプログラマー",
             "weapon": {
                 "key": "tristringer",
                 "aliases": [
@@ -652,14 +660,14 @@ it will not be created a duplicate data, but will return the same data as before
     "private_note": "private_note",
     "link_url": "https://example.com/",
     "game_version": {
-        "tag": "1.1.0",
+        "tag": "1.1.1",
         "name": {
-            "en_US": "v1.1.0",
-            "ja_JP": "v1.1.0"
+            "en_US": "v1.1.1",
+            "ja_JP": "v1.1.1"
         },
         "release_at": {
-            "time": 1661990400,
-            "iso8601": "2022-09-01T00:00:00+00:00"
+            "time": 1663290000,
+            "iso8601": "2022-09-16T01:00:00+00:00"
         }
     },
     "user_agent": {
@@ -668,21 +676,21 @@ it will not be created a duplicate data, but will return the same data as before
     },
     "automated": true,
     "start_at": {
-        "time": 1663034025,
-        "iso8601": "2022-09-13T01:53:45+00:00"
+        "time": 1663308935,
+        "iso8601": "2022-09-16T06:15:35+00:00"
     },
     "end_at": {
-        "time": 1663034325,
-        "iso8601": "2022-09-13T01:58:45+00:00"
+        "time": 1663309235,
+        "iso8601": "2022-09-16T06:20:35+00:00"
     },
     "period": {
-        "period": 230976,
-        "from": "2022-09-13T00:00:00+00:00",
-        "to": "2022-09-13T02:00:00+00:00"
+        "period": 231015,
+        "from": "2022-09-16T06:00:00+00:00",
+        "to": "2022-09-16T08:00:00+00:00"
     },
     "created_at": {
-        "time": 1663034326,
-        "iso8601": "2022-09-13T01:58:46+00:00"
+        "time": 1663309236,
+        "iso8601": "2022-09-16T06:20:36+00:00"
     }
 }
 ```
