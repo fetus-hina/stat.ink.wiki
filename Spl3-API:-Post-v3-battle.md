@@ -26,7 +26,7 @@ Content-Type: `application/x-msgpack`
 |`death`|integer `[0, 99]`| `4` | |
 |`special`|integer `[0, 99]`| `6` | use count |
 |`inked`|integer | `1000` | not including bonus |
-|`medals` | array of string | `["バトル No.1", "トドメ数 No.1"]` | localized string, 1-3 elements |
+|`medals` | array of string | `["バトル No.1", "トドメ数 No.1"]` | localized string, 0-3 elements |
 |`our_team_inked` | integer | `2000` | TW, not including bonus |
 |`their_team_inked` | integer | `1500` | TW, not including bonus |
 |`our_team_percent` | decimal `[0.0, 100.0]` | `55.5` | TW |
