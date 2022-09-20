@@ -673,7 +673,11 @@ it will not be created a duplicate data, but will return the same data as before
     },
     "user_agent": {
         "name": "dev",
-        "version": "1.2.3"
+        "version": "1.2.3",
+        "variables": {
+            "fuga": "bar",
+            "hoge": "foo"
+        }
     },
     "automated": true,
     "start_at": {
