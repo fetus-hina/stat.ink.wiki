@@ -41,6 +41,8 @@ Content-Type: `application/x-msgpack`
 |`rank_after` | key-string | | |
 |`rank_after_s_plus` | integer | | |
 |`rank_after_exp` | integer | | |
+|`challenge_win` | integer `[0, 5]` | | Win count for Anarchy (Series) |
+|`challenge_lose` | integer `[0, 3]` | | Lose count for Anarchy (Series) |
 |`cash_before` | integer | `10000` | | |
 |`cash_after` | integer | `11000` | | |
 |`our_team_players` | array of [player struct](#player-structure) | `[{...},{...},{...},{...}]` | Good guys scoreboard data (1-4 elements) |
@@ -249,6 +251,8 @@ it will not be created a duplicate data, but will return the same data as before
     "rank_after": null,
     "rank_after_s_plus": null,
     "rank_after_exp": null,
+    "challenge_win": 3,
+    "challenge_lose": 2,
     "cash_before": null,
     "cash_after": null,
     "our_team_members": [
