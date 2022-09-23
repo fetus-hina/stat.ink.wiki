@@ -41,6 +41,7 @@ Content-Type: `application/x-msgpack`
 |`rank_after` | key-string | | |
 |`rank_after_s_plus` | integer | | |
 |`rank_after_exp` | integer | | |
+|`rank_exp_change` | integer | `-2` | Set `rank_after_exp - rank_before_exp`. It can be negative. Set only this value if you don't know their exact values. |
 |`challenge_win` | integer `[0, 5]` | | Win count for Anarchy (Series) |
 |`challenge_lose` | integer `[0, 3]` | | Lose count for Anarchy (Series) |
 |`cash_before` | integer | `10000` | | |
