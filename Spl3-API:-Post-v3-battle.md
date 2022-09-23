@@ -1,10 +1,10 @@
 not detailed, for stat.ink API pro**fresh**ionals:
 
 # Request
-Endpoint URL: `https://stat.ink/api/v3/battle`  
-Request Method: `POST` or `PUT`  
-Authorization: Required, HTTP Header bearer auth only  
-Content-Type: `application/x-msgpack`  
+Endpoint URL: `https://stat.ink/api/v3/battle`
+Request Method: `POST` or `PUT`
+Authorization: Required, HTTP Header bearer auth only
+Content-Type: `application/x-msgpack`
 
 | name | type | example | info |
 |-|-|-|-|
@@ -42,7 +42,8 @@ Content-Type: `application/x-msgpack`
 |`rank_after_s_plus` | integer | | |
 |`rank_after_exp` | integer | | |
 |`rank_exp_change` | integer | `-2` | Set `rank_after_exp - rank_before_exp`. It can be negative. Set only this value if you don't know their exact values. |
-|`challenge_win` | integer `[0, 5]` | | Win count for Anarchy (Series) |
+|`rank_up_battle` | boolean | `"no"` | Set `"yes"` if now "Rank-up Battle" mode. |
+|`challenge_win` | integer `[0, 5]` | | Win count for Anarchy (Series)<br>If `rank_up_battle` is truthy(`"yes"`), the value range is limited to `[0, 3]`. |
 |`challenge_lose` | integer `[0, 3]` | | Lose count for Anarchy (Series) |
 |`cash_before` | integer | `10000` | | |
 |`cash_after` | integer | `11000` | | |
@@ -51,9 +52,9 @@ Content-Type: `application/x-msgpack`
 |`note` | string | | public note |
 |`private_note` | string | | private note |
 |`link_url` | http-url-string | `https://example.com/` | IDN is not allowed, it will be public |
-|`agent` | string (1 ≦ length ≦ 64) | `"the super client"` | your client name * |
-|`agent_version` | string (1 ≦ length ≦ 255) | `"v1.0.0"` | its version *<br>Stat.ink doesn't care the value of this entry. You can send any information to identify the version. **Be careful not to be too verbose about the user.** Maximum possible information would be OS type ("Windows", "macOS"), browser type ("Chrome", "Firefox"), and/or architecture type ("x64", "ARM").  |
-|`agent_variables` | map&lt;string, string&gt;<br>(1 ≦ len(key) ≦ 63)<br>(1 ≦ len(value) ≦ 255) | `{"foo": "blablabla"}` | extra data by UA |
+|`agent` | string (1 ≤ length ≤ 64) | `"the super client"` | your client name * |
+|`agent_version` | string (1 ≤ length ≤ 255) | `"v1.0.0"` | its version *<br>Stat.ink doesn't care the value of this entry. You can send any information to identify the version. **Be careful not to be too verbose about the user.** Maximum possible information would be OS type ("Windows", "macOS"), browser type ("Chrome", "Firefox"), and/or architecture type ("x64", "ARM").  |
+|`agent_variables` | map&lt;string, string&gt;<br>(1 ≤ len(key) ≤ 63)<br>(1 ≤ len(value) ≤ 255) | `{"foo": "blablabla"}` | extra data by UA |
 |`automated` | boolean | `"yes"` | set `"yes"` if the client is operating in automatic mode |
 |`start_at` | unix-time | `1599577200` | the battle starts at |
 |`end_at` | unix-time | `1599577380` | the battle ends at |
@@ -67,7 +68,7 @@ Content-Type: `application/x-msgpack`
 |-|-|-|-|
 | `me` | boolean | `"yes"` | set `"yes"` if the player is "current" user. otherwise, set `"no"`. |
 | `rank_in_team` | integer `[1, 4]` | `1` | position in scoreboard |
-| `name` | string (1 ≦ length ≦ 10) | `"なぎさのこあくま"` | the player's name |
+| `name` | string (1 ≤ length ≤ 10) | `"なぎさのこあくま"` | the player's name |
 | `number` | integer `[0, 9999]` | `1112` | `#1112` in splashtag |
 | `splashtag_title` | string | `"アゲアゲのルーキー"` | title in splashtag, localized & joined |
 | `weapon` | key-string | `"dynamo"` | |
@@ -86,36 +87,36 @@ Content-Type: `application/x-msgpack`
 
 - range (like `[1, 4]`): See [this](https://en.wikipedia.org/wiki/Interval_(mathematics))
 
-- boolean: `"yes"` or `"no"`. Be careful - it is not a native boolean type, it is a string.  
+- boolean: `"yes"` or `"no"`. Be careful - it is not a native boolean type, it is a string.
   (Note: internally, it accepts native boolean value, but the MsgPack library does not support them.)
 - http-url-string: HTTP or HTTPS URL. IDN (Internationalized Domain Names) are not supported. It might work if Punycode encode is done on the client side.
 - unix-time: integer, **seconds** from 1970-01-01T00:00:00+00:00 without leap seconds. Be careful if the client using JavaScript -- its time unit is milliseconds, so it must be 1/1000.
 - uuid-string: case insensitive string(lowercase recommended), `"00000000-0000-M000-N000-000000000000"` format, version 1, 3, 4 or 5 is required (M=1, 3, 4, 5). RFC 4122 variant is required (N=8, 9, a, b).
 - image: send image binary as binary-string.
   - filesize limit: up to 3 mebibytes (MiB)
-  - width: 100 ≦ width ≦ 3840 (typ. 1280 or 1920)
-  - height: 100 ≦ height ≦ 2160 (typ. 720 or 1080)
+  - width: 100 ≤ width ≤ 3840 (typ. 1280 or 1920)
+  - height: 100 ≤ height ≤ 2160 (typ. 720 or 1080)
   - format: JPEG or PNG
 
 ## agent
 
-The agent parameters must send both or omit both.  
+The agent parameters must send both or omit both.
 You cannot send only names.
 
 # Response
 
 ## Successful (`test=yes`)
 
-Status: HTTP 200 OK  
-Content-Type: application/json  
+Status: HTTP 200 OK
+Content-Type: application/json
 Content: `{"error": null}`
 
 See the `200`.
 
 ## Successful (`test=no`)
 
-Status: HTTP 201 Created  
-Content-Type: application/json  
+Status: HTTP 201 Created
+Content-Type: application/json
 Content: See example below
 Headers:
   - `Location`: Public URL, the user can access this URL to view the detail page.
@@ -251,7 +252,8 @@ it will not be created a duplicate data, but will return the same data as before
     "rank_before_exp": null,
     "rank_after": null,
     "rank_after_s_plus": null,
-    "rank_after_exp": null,
+    "rank_after_exp": null
+    "rank_up_battle": false,
     "challenge_win": 3,
     "challenge_lose": 2,
     "cash_before": null,
@@ -713,6 +715,6 @@ it will not be created a duplicate data, but will return the same data as before
 
 ## Error (both `test=yes` and `test=no`)
 
-Status: HTTP 400 Bad Request  
-Content-Type: application/json  
+Status: HTTP 400 Bad Request
+Content-Type: application/json
 Content: `{"error": { /* error information */ }}`
