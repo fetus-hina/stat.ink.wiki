@@ -69,7 +69,7 @@ Content-Type: `application/x-msgpack`
 | `me` | boolean | `"yes"` | set `"yes"` if the player is "current" user. otherwise, set `"no"`. |
 | `rank_in_team` | integer `[1, 4]` | `1` | position in scoreboard |
 | `name` | string (1 ≤ length ≤ 10) | `"なぎさのこあくま"` | the player's name |
-| `number` | integer `[0, 9999]` | `1112` | `#1112` in splashtag |
+| `number` | integer `[0, 99999]` | `1112` | `#1112` in splashtag |
 | `splashtag_title` | string | `"アゲアゲのルーキー"` | title in splashtag, localized & joined |
 | `weapon` | key-string | `"dynamo"` | |
 | `inked` | integer | `903` | not including bonus |
