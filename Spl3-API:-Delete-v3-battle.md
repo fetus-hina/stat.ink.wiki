@@ -9,7 +9,7 @@ It is **not** specified as a `uuid` at the request, but is **given by the server
 # Response
 ## Successful
 
-Status: HTTP 204 No Countent
+Status: HTTP 204 No Content
 
 ## Failed
 
