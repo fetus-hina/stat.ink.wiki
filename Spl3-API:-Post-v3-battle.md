@@ -9,7 +9,7 @@ Content-Type: `application/x-msgpack`
 | name | type | example | info |
 |-|-|-|-|
 |`test`|boolean|`"no"`|If `"yes"`, validation only. Defaults to `"no"` |
-|`uuid`|uuid-string|`"ca1e4d9d-837f-4c16-853b-570bb1af2b2b"`| Set SplatNet3's battle UUID if you know |
+|`uuid`|uuid-string|`"ca1e4d9d-837f-4c16-853b-570bb1af2b2b"`| UUIDv5 based on your namespace + SplatNet 3 ID |
 |`image_judge`| image | | a screenshot image of Judd (referee) and teams' pts |
 |`image_result` | image | | a screenshot image of scoreboard (8 players shown) |
 |`image_gear` | image | | a screenshot image of user's gears |
