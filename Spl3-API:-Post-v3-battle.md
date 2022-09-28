@@ -17,7 +17,7 @@ Content-Type: `application/x-msgpack`
 |`rule`|key-string|`"nawabari"`|one of `nawabari`(TW), `area`(SZ), `hoko`(RM), `yagura`(TC), `asari`(CB)<br>[JSON] https://stat.ink/api/v3/rule |
 |`stage`|key-string|`"yunohana"`| https://stat.ink/api-info/stage3<br>[JSON] https://stat.ink/api/v3/stage |
 |`weapon`|key-string|`"wakaba"`| https://stat.ink/api-info/weapon3<br>[JSON] https://stat.ink/api/v3/weapon |
-|`result`|key-string|`"win"`|one of `win`, `lose`, `draw`|
+|`result`|key-string|`"win"`|one of `win`, `lose`, `draw`, `exempted_lose`|
 |`knockout`|boolean|`"no"`|for TW, set `null` or not sending|
 |`rank_in_team`|integer `[1, 4]`| `2` | position in scoreboard|
 |`kill`|integer `[0, 99]`| `2` | |
@@ -69,7 +69,7 @@ Content-Type: `application/x-msgpack`
 | `me` | boolean | `"yes"` | set `"yes"` if the player is "current" user. otherwise, set `"no"`. |
 | `rank_in_team` | integer `[1, 4]` | `1` | position in scoreboard |
 | `name` | string (1 ≤ length ≤ 10) | `"なぎさのこあくま"` | the player's name |
-| `number` | integer `[0, 99999]` | `1112` | `#1112` in splashtag |
+| `number` | integer (positive) | `1112` | `#1112` in splashtag |
 | `splashtag_title` | string | `"アゲアゲのルーキー"` | title in splashtag, localized & joined |
 | `weapon` | key-string | `"dynamo"` | |
 | `inked` | integer | `903` | not including bonus |
