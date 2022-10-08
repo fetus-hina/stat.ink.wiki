@@ -1,6 +1,6 @@
 # Request
 Endpoint URL: `https://stat.ink/api/v3/battle/<id>`  
-Request Method: `DELETE`
+Request Method: `DELETE`  
 Authorization: Required, HTTP Header bearer auth only
 
 `<id>` is in UUIDv4 format.  
