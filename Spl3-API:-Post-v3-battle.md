@@ -20,9 +20,9 @@ Content-Type: `application/x-msgpack`
 |`rule`|key-string|`"nawabari"`|one of `nawabari`(TW), `area`(SZ), `hoko`(RM), `yagura`(TC), `asari`(CB)<br>[JSON] https://stat.ink/api/v3/rule |
 |`stage`|key-string|`"yunohana"`| https://stat.ink/api-info/stage3<br>[JSON] https://stat.ink/api/v3/stage |
 |`weapon`|key-string|`"wakaba"`| https://stat.ink/api-info/weapon3<br>[JSON] https://stat.ink/api/v3/weapon |
-|`result`|key-string|`"win"`|one of `win`, `lose`, `draw`, `exempted_lose`|
-|`knockout`|boolean|`"no"`|for TW, set `null` or not sending|
-|`rank_in_team`|integer `[1, 4]`| `2` | position in scoreboard|
+|`result`|key-string|`"win"`|one of `win`, `lose`, `draw`, `exempted_lose` |
+|`knockout`|boolean|`"no"`|for TW, set `null` or not sending |
+|`rank_in_team`|integer `[1, 4]`| `2` | position in scoreboard |
 |`kill`|integer `[0, 99]`| `2` | |
 |`assist`|integer `[0, 99]`| `3` | |
 |`kill_or_assist`|integer `[0, 99]`| `5` | equals to `kill` + `assist` if you know them |
@@ -48,6 +48,7 @@ Content-Type: `application/x-msgpack`
 |`rank_up_battle` | boolean | `"no"` | Set `"yes"` if now "Rank-up Battle" mode. |
 |`challenge_win` | integer `[0, 5]` | | Win count for Anarchy (Series)<br>If `rank_up_battle` is truthy(`"yes"`), the value range is limited to `[0, 3]`. |
 |`challenge_lose` | integer `[0, 3]` | | Lose count for Anarchy (Series) |
+|<del>`fest_power`</del> | decimal `[0.0, 9999.9]` | `2345.6` | Splatfest Power (Pro) |
 |<del>`fest_dragon`</del> | key-string | `333x` | Set `10x` or `decuple` when the Splatfest battle is "10x Battle"<br>Set `100x` or `dragon` when the battle is "100x Battle"<br>Set `333x` or `double_dragon` when the battle is "333x Battle"<br>Otherwise, set nothing or empty-string (the battle is "1x Battle" or it is not a Splatfest battle) |
 |<del>`clout_before`</del> | integer | | Splatfest Clout, before the battle |
 |<del>`clout_after`</del> | integer | | Splatfest Clout, after the battle |
