@@ -48,6 +48,7 @@ Content-Type: `application/x-msgpack`
 |`rank_up_battle` | boolean | `"no"` | Set `"yes"` if now "Rank-up Battle" mode. |
 |`challenge_win` | integer `[0, 5]` | | Win count for Anarchy (Series)<br>If `rank_up_battle` is truthy(`"yes"`), the value range is limited to `[0, 3]`. |
 |`challenge_lose` | integer `[0, 3]` | | Lose count for Anarchy (Series) |
+|<del>`fest_dragon`</del> | key-string | `333x` | Set `10x` or `decuple` when the Splatfest battle is "10x Battle"<br>Set `100x` or `dragon` when the battle is "100x Battle"<br>Set `333x` or `double_dragon` when the battle is "333x Battle"<br>Otherwise, set nothing or empty-string (the battle is "1x Battle" or it is not a Splatfest battle) |
 |<del>`clout_before`</del> | integer | | Splatfest Clout, before the battle |
 |<del>`clout_after`</del> | integer | | Splatfest Clout, after the battle |
 |<del>`clout_change`</del> | integer | | Splatfest Clout, equals to `clout_after - clout_before` if you know them |
