@@ -3,9 +3,9 @@ not detailed, for stat.ink API pro**fresh**ionals:
 Note: Tri-color battle is not supported (Turf War of Splatfest is supported). Watch [#1107](https://github.com/fetus-hina/stat.ink/pull/1107) to check the status.
 
 # Request
-Endpoint URL: `https://stat.ink/api/v3/battle`
-Request Method: `POST` or `PUT`
-Authorization: Required, HTTP Header bearer auth only
+Endpoint URL: `https://stat.ink/api/v3/battle`  
+Request Method: `POST` or `PUT`  
+Authorization: Required, HTTP Header bearer auth only  
 Content-Type: `application/x-msgpack`
 
 | name | type | example | info |
