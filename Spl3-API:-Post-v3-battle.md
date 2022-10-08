@@ -1,7 +1,6 @@
 not detailed, for stat.ink API pro**fresh**ionals:
 
-Note: Splatfest is not supported. As for the description in the document regarding splatfest, it doesn't really work yet.
-Check [#1108](https://github.com/fetus-hina/stat.ink/pull/1108) to watch the status.
+Note: Tri-color battle is not supported (Turf War of Splatfest is supported). Watch [#1107](https://github.com/fetus-hina/stat.ink/pull/1107) to check the status.
 
 # Request
 Endpoint URL: `https://stat.ink/api/v3/battle`
@@ -16,7 +15,7 @@ Content-Type: `application/x-msgpack`
 |`image_judge`| image | | a screenshot image of Judd (referee) and teams' pts |
 |`image_result` | image | | a screenshot image of scoreboard (8 players shown) |
 |`image_gear` | image | | a screenshot image of user's gears |
-|`lobby`|key-string|`"regular"`|one of `regular`, `bankara_challenge`, `bankara_open`, <del>`splatfest_challenge`, `splatfest_open`,</del> `private`<br>[JSON] https://stat.ink/api/v3/lobby |
+|`lobby`|key-string|`"regular"`|one of `regular`, `bankara_challenge`, `bankara_open`, `splatfest_challenge`, `splatfest_open`, `private`<br>[JSON] https://stat.ink/api/v3/lobby |
 |`rule`|key-string|`"nawabari"`|one of `nawabari`(TW), `area`(SZ), `hoko`(RM), `yagura`(TC), `asari`(CB)<br>[JSON] https://stat.ink/api/v3/rule |
 |`stage`|key-string|`"yunohana"`| https://stat.ink/api-info/stage3<br>[JSON] https://stat.ink/api/v3/stage |
 |`weapon`|key-string|`"wakaba"`| https://stat.ink/api-info/weapon3<br>[JSON] https://stat.ink/api/v3/weapon |
@@ -48,11 +47,11 @@ Content-Type: `application/x-msgpack`
 |`rank_up_battle` | boolean | `"no"` | Set `"yes"` if now "Rank-up Battle" mode. |
 |`challenge_win` | integer `[0, 5]` | | Win count for Anarchy (Series)<br>If `rank_up_battle` is truthy(`"yes"`), the value range is limited to `[0, 3]`. |
 |`challenge_lose` | integer `[0, 3]` | | Lose count for Anarchy (Series) |
-|<del>`fest_power`</del> | decimal `[0.0, 9999.9]` | `2345.6` | Splatfest Power (Pro) |
-|<del>`fest_dragon`</del> | key-string | `333x` | Set `10x` or `decuple` when the Splatfest battle is "10x Battle"<br>Set `100x` or `dragon` when the battle is "100x Battle"<br>Set `333x` or `double_dragon` when the battle is "333x Battle"<br>Otherwise, set nothing or empty-string (the battle is "1x Battle" or it is not a Splatfest battle) |
-|<del>`clout_before`</del> | integer | | Splatfest Clout, before the battle |
-|<del>`clout_after`</del> | integer | | Splatfest Clout, after the battle |
-|<del>`clout_change`</del> | integer | | Splatfest Clout, equals to `clout_after - clout_before` if you know them |
+|`fest_power` | decimal `[0.0, 9999.9]` | `2345.6` | Splatfest Power (Pro) |
+|`fest_dragon` | key-string | `333x` | Set `10x` or `decuple` when the Splatfest battle is "10x Battle"<br>Set `100x` or `dragon` when the battle is "100x Battle"<br>Set `333x` or `double_dragon` when the battle is "333x Battle"<br>Otherwise, set nothing or empty-string (the battle is "1x Battle" or it is not a Splatfest battle) |
+|`clout_before` | integer | | Splatfest Clout, before the battle |
+|`clout_after` | integer | | Splatfest Clout, after the battle |
+|`clout_change` | integer | | Splatfest Clout, equals to `clout_after - clout_before` if you know them |
 |`cash_before` | integer | `10000` | | |
 |`cash_after` | integer | `11000` | | |
 |`our_team_players` | array of [player struct](#player-structure) | `[{...},{...},{...},{...}]` | Good guys scoreboard data (1-4 elements) |
