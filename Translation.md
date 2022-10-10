@@ -27,12 +27,17 @@ BASIC INFO AND REFERENCE
     - English (US) `en-US` : use `en` (and not use translation files)
     - English (UK) `en-GB` : use `en-GB`
 
-    About Chinese, don't omit region codes.
+    About Chinese, don't omit region codes. i.e., the directory `zh` cannot exist.
 
     - Chinese (PRC, Simplified 简体) `zh-CN` : use `zh-CN`
     - Chinese (Taiwan/Hong Kong/Macau, Traditional 繁體) `zh-TW` : use `zh-TW`
 
-    These rules for only technical reasons. There is no political intention.
+    I know that I should essentially be using `zh-hans` or `zh-hant` (if different translations are used in Taiwan and Hong Kong, `zh-hans-TW` and `zh-hans-HK` should be used).  
+    However, I decided to use zh-CN and zh-TW for compatibility with many libraries.  
+    Please let me know if I should split the translation between Taiwan and Hong Kong. If so, I would create `zh-HK`.
+
+    These rules for only technical reasons. There is no political intention.  
+    i.e., the rules don't mean that the version of the language used in any region is superior, nor does it mean what is an independent country.
 
     ```
     messages/
@@ -78,13 +83,7 @@ SUPPORT POLICY
 
 - Official supported languages (ja, en, fr, es...): We can translate all words, of course.
 
-- Not official supported languages (ko, zh-*, pt...): We can translate except proper-nouns. For example, Korean or Chinese (both PRC and Taiwan) users may played in English or Japanese version of game copy. So, we can't determine translate to which language. Common words such as "battle", "good/bad guys" will be helpful to the user by translating. Please refer to comments of [this issue](https://github.com/fetus-hina/stat.ink/issues/357).
-
-Exceptions for Chinese: If Nintendo only releases in Taiwan (繁體中文), it will be as follows (it is the same also when releasing in PRC(简体中文) only):
-
-- Common words: You can translate all the words properly. Instead of a simple letter replacement, you can use another word (e.g. 鮪魚↔金枪鱼).
-
-- Proper nouns: You can simply replace the letters (e.g. 東↔东). Unless you agree with the Chinese community, you can not use different words.
+- Not official supported languages: We can translate except proper-nouns. For example, the users may played in English or other language version of game copy. So, we can't determine translate to which language. Common words such as "battle", "good/bad guys" will be helpful to the user by translating. Please refer to comments of [this issue](https://github.com/fetus-hina/stat.ink/issues/357).
 
 _Proper nouns: weapons', stages' and so on._
 
