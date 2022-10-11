@@ -3,9 +3,9 @@ not detailed, for stat.ink API pro**fresh**ionals:
 Note: Tri-color battle is not supported (Turf War of Splatfest is supported). Watch [#1107](https://github.com/fetus-hina/stat.ink/pull/1107) to check the status.
 
 # Request
-Endpoint URL: `https://stat.ink/api/v3/battle`  
-Request Method: `POST` or `PUT`  
-Authorization: Required, HTTP Header bearer auth only  
+Endpoint URL: `https://stat.ink/api/v3/battle`<br>
+Request Method: `POST` or `PUT`<br>
+Authorization: Required, HTTP Header bearer auth only<br>
 Content-Type: `application/x-msgpack`
 
 | name | type | example | info |
@@ -114,29 +114,29 @@ You cannot send only names.
 
 ## Successful (`test=yes`)
 
-Status: HTTP 200 OK
-Content-Type: application/json
+Status: HTTP 200 OK<br>
+Content-Type: application/json<br>
 Content: `{"error": null}`
 
 See the `200`.
 
 ## Successful (`test=no`)
 
-Status: HTTP 201 Created
-Content-Type: application/json
-Content: See example below
+Status: HTTP 201 Created<br>
+Content-Type: application/json<br>
+Content: See example below<br>
 Headers:
   - `Location`: Public URL, the user can access this URL to view the detail page.
   - `X-Api-Location`: API URL
   - `X-User-Screen-Name`: `@username` (without `@`)
   - `X-Battle-ID`: Battle UUID (The **ID assigned by the server** is set, which is **different from the parameter**.)
 
-If a battle with the same uuid parameter is submitted within 24 hours (not 1 day; DST related),
+If a battle with the same uuid parameter is submitted,
 it will not be created a duplicate data, but will return the same data as before.
 
 ### Example of result
 
-- You should **not** expect order.
+- You should **not** expect key order.
 - You should **not** expect JSON to be **pretty printed**.
 - You should **not** expect the time zone is **UTC**.
 - You should expect that most values **can be null**.
@@ -722,6 +722,6 @@ it will not be created a duplicate data, but will return the same data as before
 
 ## Error (both `test=yes` and `test=no`)
 
-Status: HTTP 400 Bad Request
-Content-Type: application/json
+Status: HTTP 400 Bad Request<br>
+Content-Type: application/json<br>
 Content: `{"error": { /* error information */ }}`
