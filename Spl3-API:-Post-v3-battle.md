@@ -118,14 +118,18 @@ It allows s3s and other clients to recognize each other as being in the same bat
 $decodedId = base64_decode($battle->id);
 if (
   !preg_match(
-    '/\b(\d{8}T\d{6}_[0-9a-f-]+)\b/',
+    '/\b(\d{8}T\d{6}_[0-9a-f-]+)\b/', // In actual code, a more exact expression is recommended
     $decodedId,
     $match,
   )
 ) {
-  throw Exception('Something wrong');
-} 
-$theUUID = uuidv5($match[1], 'b3a2dbf5-2c09-4792-b78c-00b548b70aeb');
+  throw new Exception('Something wrong');
+}
+// $match[1] is now "<YYYYMMDD>T<HHMMSS>_<uuid>"
+$theUUID = uuid_v5(
+  $match[1],
+  uuid_from_string('b3a2dbf5-2c09-4792-b78c-00b548b70aeb'),
+);
 ```
 
 [s3s implementation](https://github.com/frozenpandaman/s3s/blob/12dddc60b9a3e21d5d3fb07a2779ddd5ce0f67a1/s3s.py#L407-L408)
