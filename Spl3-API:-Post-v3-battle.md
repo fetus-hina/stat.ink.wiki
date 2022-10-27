@@ -11,7 +11,7 @@ Content-Type: `application/x-msgpack`
 | name | type | example | info |
 |-|-|-|-|
 |`test`|boolean|`"no"`|If `"yes"`, validation only. Defaults to `"no"` |
-|`uuid`|uuid-string|`"ca1e4d9d-837f-4c16-853b-570bb1af2b2b"`| UUIDv5 based on your namespace + SplatNet 3 ID |
+|`uuid`|uuid-string|`"ca1e4d9d-837f-4c16-853b-570bb1af2b2b"`| UUID to identify the battle on the client side.<br>See [here](#splatnet-data-based-uuid) for the recommended calculation method when creating on the basis of data obtained from SplatNet 3. |
 |`image_judge`| image | | a screenshot image of Judd (referee) and teams' pts |
 |`image_result` | image | | a screenshot image of scoreboard (8 players shown) |
 |`image_gear` | image | | a screenshot image of user's gears |
@@ -104,6 +104,32 @@ Content-Type: `application/x-msgpack`
   - width: 100 ≤ width ≤ 3840 (typ. 1280 or 1920)
   - height: 100 ≤ height ≤ 2160 (typ. 720 or 1080)
   - format: JPEG or PNG
+
+## SplatNet data based UUID
+
+When posting to stat.ink from data obtained from SplatNet, we expect the following method to generate a uuid.<br>
+It allows s3s and other clients to recognize each other as being in the same battle.
+
+  1. decode Base64'ed data from `battle.id`
+  2. Cut the data `<YYYYMMDD>T<HHMMSS>_<uuid>` from the decoded ID (Cut 52 characters from the back, etc.)
+  3. Calc UUIDv5 with namespace [`b3a2dbf5-2c09-4792-b78c-00b548b70aeb`](https://github.com/frozenpandaman/s3s/blob/9999e5586fa17511efab2179abbc939d57659a29/utils.py#L12)<br>
+
+```php
+$decodedId = base64_decode($battle->id);
+if (
+  !preg_match(
+    '/\b(\d{8}T\d{6}_[0-9a-f-]+)\b/',
+    $decodedId,
+    $match,
+  )
+) {
+  throw Exception('Something wrong');
+} 
+$theUUID = uuidv5($match[1], 'b3a2dbf5-2c09-4792-b78c-00b548b70aeb');
+```
+
+[s3s implementation](https://github.com/frozenpandaman/s3s/blob/12dddc60b9a3e21d5d3fb07a2779ddd5ce0f67a1/s3s.py#L407-L408)
+
 
 ## agent
 
