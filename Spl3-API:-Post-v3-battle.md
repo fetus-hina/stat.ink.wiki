@@ -85,9 +85,29 @@ Content-Type: `application/x-msgpack`
 | `kill_or_assist` | integer | `3` | |
 | `death` | integer | `5` | |
 | `special` | integer | `1` | |
+| `gears` | [gears struct](#gears-structure) | `{"headgear":{...},"clothing":{...},"shoes":{...}}` | gears and abilities data |
 | `disconnected` | boolean | `"no"` | set `"yes"` if the player disconnected. otherwise, set `"no"`.
 
 ![image](https://user-images.githubusercontent.com/848666/190267425-f636a9c2-1713-4ff2-a13d-d73a895047d2.png)
+
+## gears structure
+
+- Be careful to differentiate between `gears` and `gear`.
+
+| name | type | example | info |
+|-|-|-|-|
+| `headgear` | [gear struct](#gear-structure) | `{...}` | |
+| `clothing` | [gear struct](#gear-structure) | `{...}` | |
+| `shoes` | [gear struct](#gear-structure) | `{...}` | |
+
+## gear structure
+
+- At this time, we have not defined any information regarding the name of the gear.
+
+| name | type | example | info |
+|-|-|-|-|
+| `primary_ability` | key-string | `"ink_saver_main"` | primary ability ("メインギアパワー" in Japanese)<br>https://stat.ink/api-info/ability3<br>[JSON] https://stat.ink/api/v3/ability |
+| `secondary_abilities` | array of key-string | `["ink_saver_sub", null]` | secondary abilityes ("サブギアパワー" in Japanese), 0-3 elements.<br>set `null` if the slot has not been opened ("locked") or have not yet attached any abilities.<br>you can omit them to reduce the number of elements in the array to less than 3. |
 
 
 ## types
