@@ -107,7 +107,7 @@ Content-Type: `application/x-msgpack`
 | name | type | example | info |
 |-|-|-|-|
 | `primary_ability` | key-string | `"ink_saver_main"` | primary ability ("メインギアパワー" in Japanese)<br>https://stat.ink/api-info/ability3<br>[JSON] https://stat.ink/api/v3/ability |
-| `secondary_abilities` | array of key-string | `["ink_saver_sub", null]` | secondary abilities ("サブギアパワー" in Japanese), 0-3 elements.<br>set `null` if the slot has not been opened ("locked") or have not yet attached any abilities.<br>you can omit them to reduce the number of elements in the array to less than 3. |
+| `secondary_abilities` | array of key-string | `["ink_saver_sub", null]` | secondary abilities ("追加ギアパワー" in Japanese), 0-3 elements.<br>set `null` if the slot has not been opened ("locked") or have not yet attached any abilities.<br>you can omit them to reduce the number of elements in the array to less than 3. |
 
 
 ## types
