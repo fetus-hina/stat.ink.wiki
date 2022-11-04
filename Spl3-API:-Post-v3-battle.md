@@ -109,6 +109,80 @@ Content-Type: `application/x-msgpack`
 | `primary_ability` | key-string | `"ink_saver_main"` | primary ability ("メインギアパワー" in Japanese)<br>https://stat.ink/api-info/ability3<br>[JSON] https://stat.ink/api/v3/ability |
 | `secondary_abilities` | array of key-string | `["ink_saver_sub", null]` | secondary abilities ("追加ギアパワー" in Japanese), 0-3 elements.<br>set `null` if the slot has not been opened ("locked") or have not yet attached any abilities.<br>you can omit them to reduce the number of elements in the array to less than 3. |
 
+![image](https://user-images.githubusercontent.com/848666/199913668-ae9c3e04-2431-4a1e-90ca-c83f4f76b8de.png)
+```js
+{
+  // ...
+  "our_team_players": [
+    {
+      "name": "なぎさのこあくま",
+      "number": "1112",
+      // ...
+      "gears": {
+        "headgear": {
+          "primary_ability": "ink_saver_main",
+          "secondary_abilities": [
+            "swim_speed_up",
+            "ink_saver_main",
+            "ink_saver_main"
+          ]
+        },
+        "clothing": {
+          "primary_ability": "ninja_squid",
+          "secondary_abilities": [
+            "ink_recovery_up",
+            "ink_resistance_up",
+            null
+          ]
+        },
+        "shoes": {
+          "primary_ability": "stealth_jump",
+          "secondary_abilities": [
+            null
+          ]
+        }
+      }
+    },
+    // other players...
+  ],
+  // ...
+}
+```
+
+In this case, the `clothing` can be
+
+```js
+"clothing": {
+  "primary_ability": "ninja_squid",
+  "secondary_abilities": [
+    "ink_recovery_up",
+    "ink_resistance_up"
+    // removed null, the array has only 2 key-strings
+  ]
+}
+```
+
+and the `shoes` can be
+
+```js
+"shoes": {
+  "primary_ability": "stealth_jump",
+  "secondary_abilities": [] // removed null
+}
+```
+
+or 
+
+```js
+"shoes": {
+  "primary_ability": "stealth_jump",
+  "secondary_abilities": [
+    null, // unknown
+    null, // locked
+    null  // locked
+  ]
+}
+```
 
 ## types
 
