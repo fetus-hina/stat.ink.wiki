@@ -34,7 +34,7 @@ Content-Type: `application/x-msgpack` or `application/json`
 | `job_score` | integer | `53` | |
 | `job_rate` | number `≥ 1.00` | `2.29` | |
 | `job_bonus` | integer | `0` | maybe one of `0`, `50` or `100` |
-| `bosses` | map&lt;key-string, [Boss-struct](#boss-structure)&gt; | (see example) | Boss appearances and kills<br>key-string: https://stat.ink/api-info/boss-salmonid3 |
+| `bosses` | map&lt;key-string, [Boss-struct](#boss-structure)&gt; | (see example) | Boss appearances and defeated<br>key-string: https://stat.ink/api-info/boss-salmonid3 |
 | `note` | string | | public note |
 | `private_note` | string | | private note |
 | `link_url` | http-url-string | `https://example.com/` | IDN is not allowed, it will be public |
@@ -50,21 +50,21 @@ Content-Type: `application/x-msgpack` or `application/json`
 
 | name | type | example | info |
 |-|-|-|-|
-| `appear` | integer | `5` | Number of appearances |
-| `kill` | integer | `3` | Total number killed by all players |
-| `kill_by_me` | integer | `1` | Number killed by the player |
+| `appearances` | integer | `5` | Number of appearances |
+| `defeated` | integer | `3` | Total number killed by all players |
+| `defeated_by_me` | integer | `1` | Number killed by the player |
 
-`appear` ≥ `kill` ≥ `kill_by_me` ≥ `0`
+`appearances` ≥ `defeated` ≥ `defeated_by_me` ≥ `0`
 
-![image](https://user-images.githubusercontent.com/848666/201153373-e21a120a-d9f4-4690-bbac-7962ae2000d3.png)
+<img src="https://user-images.githubusercontent.com/848666/201153373-e21a120a-d9f4-4690-bbac-7962ae2000d3.png" width="400">
 
 ```js
 {
   "bosses": {
     "bakudan": { // Steelhead
-      "appear": 5,
-      "kill": 3,
-      "kill_by_me": 0
+      "appearances": 5,
+      "defeated": 3,
+      "defeated_by_me": 0
     },
     "katapad": null, // OK, means no Flyfish appearances
     // or unset the key also means no appearances
