@@ -56,6 +56,8 @@ Content-Type: `application/x-msgpack` or `application/json`
 
 `appear` ≥ `kill` ≥ `kill_by_me` ≥ `0`
 
+![image](https://user-images.githubusercontent.com/848666/201153373-e21a120a-d9f4-4690-bbac-7962ae2000d3.png)
+
 ```js
 {
   "bosses": {
