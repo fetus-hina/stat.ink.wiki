@@ -34,6 +34,7 @@ Content-Type: `application/x-msgpack` or `application/json`
 | `job_score` | integer | `53` | |
 | `job_rate` | number `≥ 1.00` | `2.29` | |
 | `job_bonus` | integer | `0` | maybe one of `0`, `50` or `100` |
+| `bosses` | map&lt;key-string, [Boss-struct](#boss-structure)&gt; | (see example) | Boss appearances and kills<br>key-string: https://stat.ink/api-info/boss-salmonid3 |
 | `note` | string | | public note |
 | `private_note` | string | | private note |
 | `link_url` | http-url-string | `https://example.com/` | IDN is not allowed, it will be public |
@@ -43,6 +44,32 @@ Content-Type: `application/x-msgpack` or `application/json`
 | `automated` | boolean | `"yes"` | Set `"yes"` if the client is operating in automatic mode.<br>Otherwise, set `"no"` |
 | `start_at` | unix-time | `1599577200` | the job starts at |
 | `end_at` | unix-time | `1599577380` | the job ends at |
+
+
+## Boss structure
+
+| name | type | example | info |
+|-|-|-|-|
+| `appear` | integer | `5` | Number of appearances |
+| `kill` | integer | `3` | Total number killed by all players |
+| `kill_by_me` | integer | `1` | Number killed by the player |
+
+`appear` ≥ `kill` ≥ `kill_by_me` ≥ `0`
+
+```js
+{
+  "bosses": {
+    "bakudan": { // Steelhead
+      "appear": 5,
+      "kill": 3,
+      "kill_by_me": 0
+    },
+    "katapad": null, // OK, means no Flyfish appearances
+    // or unset the key also means no appearances
+  }
+}
+```
+
 
 ## types
 
