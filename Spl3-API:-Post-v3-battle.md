@@ -6,7 +6,9 @@ Note: Tri-color battle is not supported (Turf War of Splatfest is supported). Wa
 Endpoint URL: `https://stat.ink/api/v3/battle`<br>
 Request Method: `POST` or `PUT`<br>
 Authorization: Required, HTTP Header bearer auth only<br>
-Content-Type: `application/x-msgpack`
+Content-Type: `application/x-msgpack` or `application/json` (*)
+
+*) [MessagePack](https://msgpack.org/) is required to send images.
 
 | name | type | example | info |
 |-|-|-|-|
