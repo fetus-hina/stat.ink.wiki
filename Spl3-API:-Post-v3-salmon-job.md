@@ -124,7 +124,7 @@ Content-Type: `application/x-msgpack` or `application/json`
 ## SplatNet data based UUID
 
 When posting to stat.ink from data obtained from SplatNet, we expect the following method to generate a uuid.<br>
-This method IS DIFFERENT with the Battle API.each other as being in the same battle.
+This method IS DIFFERENT with the Battle API.
 
   1. decode Base64'ed ID from `coopHistoryDetail.id` (`"CoopHistoryDetail-u-..."` )
   2. Calc UUIDv5 with namespace `f1911910-605e-11ed-a622-7085c2057a9d`
@@ -132,6 +132,6 @@ This method IS DIFFERENT with the Battle API.each other as being in the same bat
 ```php
 $theUUID = uuid_v5(
   base64_decode($history->id),
-  uuid_from_string('b3a2dbf5-2c09-4792-b78c-00b548b70aeb'),
+  uuid_from_string('f1911910-605e-11ed-a622-7085c2057a9d'),
 );
 ```
