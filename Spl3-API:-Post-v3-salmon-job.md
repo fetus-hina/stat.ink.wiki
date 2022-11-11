@@ -68,7 +68,7 @@ Content-Type: `application/x-msgpack` or `application/json`
 | `name` | string (1 ≤ length ≤ 10) | `"なぎさのこあくま"` | the player's name |
 | `number` | string | `"1112"` | `#1112` in splashtag. Do **not** send `#`. <br>Be careful this value is not always integer (may contains alphabet).<br>We will accept `/^[0-9a-zA-Z]{0,32}$/` at this time. |
 | `splashtag_title` | string | `"アゲアゲのルーキー"` | title in splashtag, localized & joined |
-| `uniform` | key-string | `"orange"` | TODO |
+| `uniform` | key-string | `"orange"` | `orange`, `green`, `yellow`, `pink`, `blue`, `black`, `white` |
 | `special` | key-string | `"nicedama"` | https://stat.ink/api-info/weapon3 (Special) |
 | `weapons` | array&lt;key-string&gt; (1-4 elements) | `["wakaba", "splatcharger", "splatroller", "bold"]` | Loaned weapon for each wave<br>`null` for unknown<br>https://stat.ink/api-info/weapon3 |
 | `golden_eggs` | integer | `14` | Golden Eggs delivered |
