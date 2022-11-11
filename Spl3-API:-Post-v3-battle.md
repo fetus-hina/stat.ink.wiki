@@ -190,8 +190,8 @@ or
 
 - range (like `[1, 4]`): See [this](https://en.wikipedia.org/wiki/Interval_(mathematics))
 
-- boolean: `"yes"` or `"no"`. Be careful - it is not a native boolean type, it is a string.
-  (Note: internally, it accepts native boolean value, but the MsgPack library does not support them.)
+- boolean: `"yes"` or `"no"`. Be careful - it is **not a native boolean type**, it is a string.
+
 - http-url-string: HTTP or HTTPS URL. IDN (Internationalized Domain Names) are not supported. It might work if Punycode encode is done on the client side.
 - unix-time: integer, **seconds** from 1970-01-01T00:00:00+00:00 without leap seconds. Be careful if the client using JavaScript -- its time unit is milliseconds, so it must be 1/1000.
 - uuid-string: case insensitive string(lowercase recommended), `"00000000-0000-M000-N000-000000000000"` format, version 1, 3, 4 or 5 is required (M=1, 3, 4, 5). RFC 4122 variant is required (N=8, 9, a, b).
