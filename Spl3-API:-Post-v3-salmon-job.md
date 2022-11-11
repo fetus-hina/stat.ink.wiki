@@ -74,8 +74,8 @@ Content-Type: `application/x-msgpack` or `application/json`
 | `golden_eggs` | integer | `14` | Golden Eggs delivered |
 | `golden_assist` | integer | `8` | Golden Eggs touched then delivered it by another player |
 | `power_eggs` | integer | `1015` | Power Eggs collected |
-| `rescue` | integer | `2` | The player _rescues_ other players |
-| `rescued` | integer | `1` | The player _rescued by other player_ (Close to death count) |
+| `rescue` | integer | `2` | The player <u>rescues</u> other players |
+| `rescued` | integer | `1` | The player <u>rescued by other player</u> (Close to death count) |
 | `defeat_boss` | integer | `5` | The player `5` kills the Boss Salmonids in this example |
 | `disconnected` | boolean | `"no"` | set `"yes"` if the player disconnected. otherwise, set `"no"`.
 
