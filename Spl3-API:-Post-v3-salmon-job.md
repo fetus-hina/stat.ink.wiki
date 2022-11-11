@@ -19,6 +19,7 @@ Content-Type: `application/x-msgpack` or `application/json`
 | `weapon` | key-string | `"kuma_blaster"` | https://stat.ink/api-info/weapon3<br>Key string for weapons with the salmon symbol on the API information page |
 | `danger_rate` | integer `[0, 333]` | `123` | Send `123` for `123%` |
 | `clear_waves` | integer `[0, 3]` | `3` | `0` = Failed in Wave1<br>`3` = Normal waves cleared<br>The result of the Xtra wave (King Salmonid's wave) is not relevant here. |
+| `fail_reason` | key-string | `"wipe_out"` | `"wipe_out"`: Wipe out<br>`"time_limit"`: Time is up<br>`null`: Cleared/Unknown |
 | `king_smell` | integer `[0, 5]` | `5` | Salmometer (ja:オカシラゲージ) |
 | `king_salmonid` | key-string | `"yokozuna"` | https://stat.ink/api-info/boss-salmonid3<br>If it appeared, then the key-string of King Salmonid.<br>If it did not appear, then `null` or unset |
 | `clear_extra` | boolean | `"no"` | Set `"yes"` if killed the King.<br>Set `"no"` if you defeat or timed up.<br>Set `null` or unset otherwise (i.e., the King not appeared) |
