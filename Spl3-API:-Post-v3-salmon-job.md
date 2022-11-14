@@ -17,7 +17,7 @@ Content-Type: `application/x-msgpack` or `application/json`
 | `big_run`| boolean | `"no"` | Big Run flag. Just send `"no"`. (Do not omit) |
 | `stage` | key-string | `"meuniere"` | https://stat.ink/api-info/stage3<br>Send Salmon Run stage key (`big_run` = `"no"`).<br>Send VS-stage key (`big_run` = `"yes"`) |
 | `weapon` | key-string | `"kuma_blaster"` | https://stat.ink/api-info/weapon3<br>Key string for weapons with the salmon symbol on the API information page |
-| `danger_rate` | integer `[0, 333]` | `123` | Send `123` for `123%` |
+| `danger_rate` | number `[0, 333.3]` | `123.4` | Send `123.4` for `123.4%` |
 | `clear_waves` | integer `[0, 3]` | `3` | `0` = Failed in Wave1<br>`3` = Normal waves cleared<br>The result of the Xtra wave (King Salmonid's wave) is not relevant here. |
 | `fail_reason` | key-string | `"wipe_out"` | `"wipe_out"`: Wipe out<br>`"time_limit"`: Time is up<br>`null`: Cleared/Unknown |
 | `king_smell` | integer `[0, 5]` | `5` | Salmometer (ja:オカシラゲージ) |
