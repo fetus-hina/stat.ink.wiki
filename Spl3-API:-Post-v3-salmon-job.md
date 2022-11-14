@@ -103,6 +103,11 @@ Content-Type: `application/x-msgpack` or `application/json`
     },
     "katapad": null, // OK, means no Flyfish appearances
     // or unset the key also means no appearances
+    "mogura": { // Also OK, means no Maws appearances
+      "appearances": 0, // can be zero
+      "defeated": 0,
+      "defeated_by_me": 0
+    },
   }
 }
 ```
