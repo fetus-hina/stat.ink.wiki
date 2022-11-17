@@ -16,7 +16,6 @@ Content-Type: `application/x-msgpack` or `application/json`
 | `uuid` | uuid-string | `"b771b3dc-b50d-445b-97cd-a59e9cca541c"` | UUID to identify the job on the client side.<br>See [here](#splatnet-data-based-uuid) for the recommended calculation method when creating on the basis of data obtained from SplatNet 3.<br><b>Be careful:</b> Calculation method differs from battle |
 | `big_run`| boolean | `"no"` | Big Run flag. Just send `"no"`. (Do not omit) |
 | `stage` | key-string | `"meuniere"` | https://stat.ink/api-info/stage3<br>Send Salmon Run stage key (`big_run` = `"no"`).<br>Send VS-stage key (`big_run` = `"yes"`) |
-| `weapon` | key-string | `"kuma_blaster"` | https://stat.ink/api-info/weapon3<br>Key string for weapons with the salmon symbol on the API information page |
 | `danger_rate` | number `[0, 333.3]` | `123.4` | Send `123.4` for `123.4%` |
 | `clear_waves` | integer `[0, 3]` | `3` | `0` = Failed in Wave1<br>`3` = Normal waves cleared<br>The result of the Xtra wave (King Salmonid's wave) is not relevant here. |
 | `fail_reason` | key-string | `"wipe_out"` | `"wipe_out"`: Wipe out<br>`"time_limit"`: Time is up<br>`null`: Cleared/Unknown |
