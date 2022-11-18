@@ -1,7 +1,3 @@
-_WORK IN PROGRESS. The contents of this document are currently just notes._<br>
-_The contents are subject to complete change upon release._<br>
-_Do not attempt to implement anything yet._
-
 not detailed, for stat.ink API pro**fresh**ionals:
 
 # Request
