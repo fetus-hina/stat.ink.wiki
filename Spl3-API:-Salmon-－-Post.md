@@ -10,6 +10,7 @@ Content-Type: `application/x-msgpack` or `application/json`
 |-|-|-|-|
 | `test` | boolean | `"no"` | If `"yes"`, validation only. Defaults to `"no"` |
 | `uuid` | uuid-string | `"b771b3dc-b50d-445b-97cd-a59e9cca541c"` | UUID to identify the job on the client side.<br>See [here](#splatnet-data-based-uuid) for the recommended calculation method when creating on the basis of data obtained from SplatNet 3.<br><b>Be careful:</b> Calculation method differs from battle |
+| `private` | boolean | `"no"` | Private job flag |
 | `big_run`| boolean | `"no"` | Big Run flag. Just send `"no"`. (Do not omit) |
 | `stage` | key-string | `"meuniere"` | https://stat.ink/api-info/stage3<br>Send Salmon Run stage key (`big_run` = `"no"`).<br>Send VS-stage key (`big_run` = `"yes"`) |
 | `danger_rate` | number `[0, 333.3]` | `123.4` | Send `123.4` for `123.4%` |
