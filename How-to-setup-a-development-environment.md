@@ -77,7 +77,7 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 7. Install packages:  
    パッケージをインストールします:
 
-    - `# yum install -y ImageMagick brotli diff gcc-c++ git h2o jpegoptim make nodejs patch php74-php-cli php74-php-fpm php74-php-gd php74-php-intl php74-php-json php74-php-mbstring php74-php-mcrypt php74-php-opcache php74-php-pdo php74-php-pecl-msgpack php74-php-pecl-zip php74-php-pgsql php74-php-process php74-php-sodium php74-php-xml php74-runtime pngcrush postgresql12 postgresql12-server unzip zopfli`
+    - `# yum install -y ImageMagick brotli diff gcc-c++ git h2o jpegoptim make nodejs patch php80-php-cli php80-php-fpm php80-php-gd php80-php-intl php80-php-mbstring php80-php-mcrypt php80-php-opcache php80-php-pdo php80-php-pecl-msgpack php80-php-pecl-zip php80-php-pgsql php80-php-process php80-php-sodium php80-php-xml php80-runtime pngcrush postgresql12 postgresql12-server unzip zopfli`
 
 8. Disable SELinux (Not recommended for real server):  
    SELinux を無効化します (実運用時にはおすすめしません):
@@ -110,7 +110,7 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 1. Setup user's environment to use some application:  
    いくつかの非標準アプリケーションを使用するために設定を追加します:
 
-    - `$ echo 'source scl_source enable php74' >> .bash_profile`
+    - `$ echo 'source scl_source enable php80' >> .bash_profile`
 
 2. Reload user's environment:  
    追加の設定を反映するために環境をリロードします:
@@ -120,7 +120,7 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 3. Test it:  
    動作の確認を行います:
 
-    - `$ php -v` (Should say "PHP 7.4.x (cli)" or something.)
+    - `$ php -v` (Should say "PHP 8.0.x (cli)" or something.)
     - `$ node -v` (Should say "v16.x.x" or something.)
     - `$ psql --version` (Should say "psql (PostgreSQL) 12.x" or something.)
 
@@ -223,7 +223,7 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 1. Change directory:  
    カレントディレクトリを変更します:
 
-    - `# cd /etc/opt/remi/php74/php-fpm.d`
+    - `# cd /etc/opt/remi/php80/php-fpm.d`
 
 2. Edit the config file: (Replace process owner name, "apache" to "statink" (i.e. your account name))  
    設定ファイルを更新します: （プロセス実行者の名前を "apache" から "statink"、つまりあなたのアカウントに変更します）
@@ -233,8 +233,7 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
 3. Start it:  
    起動します:
    
-    - `# systemctl enable php74-php-fpm`
-    - `# systemctl start php74-php-fpm`
+    - `# systemctl enable --now php80-php-fpm`
 
 4. Check running:  
    動作の確認をします:
