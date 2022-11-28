@@ -17,7 +17,7 @@ Content-Type: `application/x-msgpack` or `application/json` (*)
 |`image_judge`| image | | a screenshot image of Judd (referee) and teams' pts |
 |`image_result` | image | | a screenshot image of scoreboard (8 players shown) |
 |`image_gear` | image | | a screenshot image of user's gears |
-|`lobby`|key-string|`"regular"`|one of `regular`, `bankara_challenge`, `bankara_open`, `splatfest_challenge`, `splatfest_open`, `private`<br>[JSON] https://stat.ink/api/v3/lobby |
+|`lobby`|key-string|`"regular"`|one of `regular`, `bankara_challenge`, `bankara_open`, `xmatch`, `splatfest_challenge`, `splatfest_open`, `private`<br>[JSON] https://stat.ink/api/v3/lobby |
 |`rule`|key-string|`"nawabari"`|one of `nawabari`(TW), `area`(SZ), `hoko`(RM), `yagura`(TC), `asari`(CB)<br>[JSON] https://stat.ink/api/v3/rule |
 |`stage`|key-string|`"yunohana"`| https://stat.ink/api-info/stage3<br>[JSON] https://stat.ink/api/v3/stage |
 |`weapon`|key-string|`"wakaba"`| https://stat.ink/api-info/weapon3<br>[JSON] https://stat.ink/api/v3/weapon |
@@ -49,6 +49,8 @@ Content-Type: `application/x-msgpack` or `application/json` (*)
 |`rank_up_battle` | boolean | `"no"` | Set `"yes"` if now "Rank-up Battle" mode. |
 |`challenge_win` | integer `[0, 5]` | | Win count for Anarchy (Series)<br>If `rank_up_battle` is truthy(`"yes"`), the value range is limited to `[0, 3]`. |
 |`challenge_lose` | integer `[0, 3]` | | Lose count for Anarchy (Series) |
+|`x_power_before` | decimal `[0.0, 9999.9]` | `2345.6` | X Power, before the battle |
+|`x_power_after` | decimal `[0.0, 9999.9]` | `2345.6` | X Power, after the battle |
 |`fest_power` | decimal `[0.0, 9999.9]` | `2345.6` | Splatfest Power (Pro) |
 |`fest_dragon` | key-string | `333x` | Set `10x` or `decuple` when the Splatfest battle is "10x Battle"<br>Set `100x` or `dragon` when the battle is "100x Battle"<br>Set `333x` or `double_dragon` when the battle is "333x Battle"<br>Otherwise, set nothing or empty-string (the battle is "1x Battle" or it is not a Splatfest battle) |
 |`clout_before` | integer | | Splatfest Clout, before the battle |
