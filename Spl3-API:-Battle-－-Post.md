@@ -47,8 +47,8 @@ Content-Type: `application/x-msgpack` or `application/json` (*)
 |`rank_after_exp` | integer | | |
 |`rank_exp_change` | integer | `-2` | Set `rank_after_exp - rank_before_exp`. It can be negative. Set only this value if you don't know their exact values. |
 |`rank_up_battle` | boolean | `"no"` | Set `"yes"` if now "Rank-up Battle" mode. |
-|`challenge_win` | integer `[0, 5]` | | Win count for Anarchy (Series)<br>If `rank_up_battle` is truthy(`"yes"`), the value range is limited to `[0, 3]`. |
-|`challenge_lose` | integer `[0, 3]` | | Lose count for Anarchy (Series) |
+|`challenge_win` | integer `[0, 5]` | | Win count for Anarchy (Series) and X Battle<br>If `rank_up_battle` is truthy(`"yes"`) or `lobby` is `"xmatch"`, the value range is limited to `[0, 3]`. |
+|`challenge_lose` | integer `[0, 3]` | | Lose count for Anarchy (Series) and X Battle|
 |`x_power_before` | decimal `[0.0, 9999.9]` | `2345.6` | X Power, before the battle |
 |`x_power_after` | decimal `[0.0, 9999.9]` | `2345.6` | X Power, after the battle |
 |`fest_power` | decimal `[0.0, 9999.9]` | `2345.6` | Splatfest Power (Pro) |
