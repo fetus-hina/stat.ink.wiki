@@ -10,8 +10,8 @@ Content-Type: `application/x-msgpack` or `application/json`
 |-|-|-|-|
 | `test` | boolean | `"no"` | If `"yes"`, validation only. Defaults to `"no"` |
 | `uuid` | uuid-string | `"b771b3dc-b50d-445b-97cd-a59e9cca541c"` | UUID to identify the job on the client side.<br>See [here](#splatnet-data-based-uuid) for the recommended calculation method when creating on the basis of data obtained from SplatNet 3.<br><b>Be careful:</b> Calculation method differs from battle |
-| `private` | boolean | `"no"` | Private job flag |
-| `big_run`| boolean | `"no"` | Big Run flag. Just send `"no"`. (Do not omit) |
+| `private` | boolean | `"no"` | "Is Private Job" flag. Set `"yes"` when played a private job, otherwise send `"no"`. (Do not omit) |
+| `big_run`| boolean | `"no"` | "Is Big Run" flag. Set `"yes"` when played a Big Run, otherwise send `"no"`. (Do not omit this flag) |
 | `stage` | key-string | `"meuniere"` | https://stat.ink/api-info/stage3<br>Send Salmon Run stage key (`big_run` = `"no"`).<br>Send VS-stage key (`big_run` = `"yes"`) |
 | `danger_rate` | number `[0, 333.3]` | `123.4` | Send `123.4` for `123.4%` |
 | `clear_waves` | integer `[0, 3]` | `3` | `0` = Failed in Wave1<br>`3` = Normal waves cleared<br>The result of the Xtra wave (King Salmonid's wave) is not relevant here. |
