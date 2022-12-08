@@ -58,6 +58,9 @@ Content-Type: `application/x-msgpack` or `application/json` (*)
 |`clout_change` | integer | | Splatfest Clout, equals to `clout_after - clout_before` if you know them |
 |`cash_before` | integer | `10000` | | |
 |`cash_after` | integer | `11000` | | |
+|`our_team_role` | key-string | `"attacker"` | For only tri-color TW. `"attacker"` or `"defender"` |
+|`their_team_role` | key-string | `"defender"` | |
+|`third_team_role` | key-string | `"defender"` | |
 |`our_team_players` | array of [player struct](#player-structure) | `[{...},{...},{...},{...}]` | Good guys scoreboard data (1-4 elements) |
 |`their_team_players` | array of player struct | | Bad guys scoreboard data (1-4 elements) |
 |`note` | string | | public note |
