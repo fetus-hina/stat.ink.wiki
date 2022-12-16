@@ -94,6 +94,7 @@ Content-Type: `application/x-msgpack` or `application/json` (*)
 | `special` | integer | `1` | |
 | `gears` | [gears struct](#gears-structure) | `{"headgear":{...},"clothing":{...},"shoes":{...}}` | gears and abilities data |
 | `disconnected` | boolean | `"no"` | set `"yes"` if the player disconnected. otherwise, set `"no"`.
+| `crown` | boolean | `"yes"` | X Battle's top 500 player crown flag. Set `null` for other modes |
 
 ![image](https://user-images.githubusercontent.com/848666/190267425-f636a9c2-1713-4ff2-a13d-d73a895047d2.png)
 
