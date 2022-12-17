@@ -58,9 +58,15 @@ Content-Type: `application/x-msgpack` or `application/json` (*)
 |`clout_change` | integer | | Splatfest Clout, equals to `clout_after - clout_before` if you know them |
 |`cash_before` | integer | `10000` | | |
 |`cash_after` | integer | `11000` | | |
+|`our_team_color` | color-string | `"11223344"` | See description below |
+|`their_team_color` | color-string | `"11223344"` | |
+|`third_team_color` | color-string | `"11223344"` | |
 |`our_team_role` | key-string | `"attacker"` | For only tri-color TW. `"attacker"` or `"defender"` |
 |`their_team_role` | key-string | `"defender"` | |
 |`third_team_role` | key-string | `"defender"` | |
+|`our_team_theme` | string | `"Rock"` | Splatfest team name, localized |
+|`their_team_theme` | string | `"Paper"` | |
+|`third_team_theme` | string | `"Scissors"` | |
 |`our_team_players` | array of [player struct](#player-structure) | `[{...},{...},{...},{...}]` | Good guys scoreboard data (1-4 elements) |
 |`their_team_players` | array of player struct | | Bad guys scoreboard data (1-4 elements) |
 |`note` | string | | public note |
@@ -201,6 +207,7 @@ or
 - http-url-string: HTTP or HTTPS URL. IDN (Internationalized Domain Names) are not supported. It might work if Punycode encode is done on the client side.
 - unix-time: integer, **seconds** from 1970-01-01T00:00:00+00:00 without leap seconds. Be careful if the client using JavaScript -- its time unit is milliseconds, so it must be 1/1000.
 - uuid-string: case insensitive string(lowercase recommended), `"00000000-0000-M000-N000-000000000000"` format, version 1, 3, 4 or 5 is required (M=1, 3, 4, 5). RFC 4122 variant is required (N=8, 9, a, b).
+- color-string: 6 or 8 characters hexadecimal string. `rrggbb` or `rrggbbaa` format, like CSS color, but haven't `#`. `000000ff` means black, `00000000` means fully-transparented black.
 - image: send image binary as binary-string.
   - filesize limit: up to 3 mebibytes (MiB)
   - width: 100 ≤ width ≤ 3840 (typ. 1280 or 1920)
