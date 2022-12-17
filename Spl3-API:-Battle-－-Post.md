@@ -33,8 +33,10 @@ Content-Type: `application/x-msgpack` or `application/json` (*)
 |`medals` | array of string | `["バトル No.1", "トドメ数 No.1"]` | localized string, 0-3 elements |
 |`our_team_inked` | integer | `2000` | TW, not including bonus |
 |`their_team_inked` | integer | `1500` | TW, not including bonus |
+|`third_team_inked` | integer | `1000` | Tricolor Turf War |
 |`our_team_percent` | decimal `[0.0, 100.0]` | `55.5` | TW |
 |`their_team_percent` | decimal `[0.0, 100.0]` | `41.6` | TW |
+|`their_team_percent` | decimal `[0.0, 100.0]` | `10.2` | Tricolor TW |
 |`our_team_count` | integer `[0, 100]` | `100` | Anarchy |
 |`their_team_count` | integer `[0, 100]` | `5` | Anarchy |
 |`level_before`| integer | `10` | level ("ランク" in JA), before the battle |
@@ -248,6 +250,13 @@ $theUUID = uuid_v5(
 
 The agent parameters must send both or omit both.
 You cannot send only names.
+
+
+## "third team" for Tricolor Turf War
+
+  - The *submitter*'s team is always **`our_team`**.
+  - The client can choose which of the other two teams will be **`their_team`** and which will be the **`third_team`**.
+
 
 # Response
 
