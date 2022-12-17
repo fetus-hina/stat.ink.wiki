@@ -1,7 +1,5 @@
 not detailed, for stat.ink API pro**fresh**ionals:
 
-Note: Tri-color battle is not supported (Turf War of Splatfest is supported). Watch [#1107](https://github.com/fetus-hina/stat.ink/pull/1107) to check the status.
-
 # Request
 Endpoint URL: `https://stat.ink/api/v3/battle`<br>
 Request Method: `POST` or `PUT`<br>
@@ -71,6 +69,7 @@ Content-Type: `application/x-msgpack` or `application/json` (*)
 |`third_team_theme` | string | `"Scissors"` | |
 |`our_team_players` | array of [player struct](#player-structure) | `[{...},{...},{...},{...}]` | Good guys scoreboard data (1-4 elements) |
 |`their_team_players` | array of player struct | | Bad guys scoreboard data (1-4 elements) |
+|`third_team_players` | array of player struct | | Tricolor TW third team scoreboard data (1-4 elements) |
 |`note` | string | | public note |
 |`private_note` | string | | private note |
 |`link_url` | http-url-string | `https://example.com/` | IDN is not allowed, it will be public |
