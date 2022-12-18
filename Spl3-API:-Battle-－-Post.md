@@ -27,6 +27,7 @@ Content-Type: `application/x-msgpack` or `application/json` (*)
 |`kill_or_assist`|integer `[0, 99]`| `5` | equals to `kill` + `assist` if you know them |
 |`death`|integer `[0, 99]`| `4` | |
 |`special`|integer `[0, 99]`| `6` | use count |
+|`signal`|integer `[0, 99]`| `1` | Tricolor TW, try to secure the signal |
 |`inked`|integer | `1000` | not including bonus |
 |`medals` | array of string | `["バトル No.1", "トドメ数 No.1"]` | localized string, 0-3 elements |
 |`our_team_inked` | integer | `2000` | TW, not including bonus |
@@ -99,6 +100,7 @@ Content-Type: `application/x-msgpack` or `application/json` (*)
 | `kill_or_assist` | integer | `3` | |
 | `death` | integer | `5` | |
 | `special` | integer | `1` | |
+| `signal` |integer `[0, 99]`| `1` | Tricolor TW, try to secure the signal |
 | `gears` | [gears struct](#gears-structure) | `{"headgear":{...},"clothing":{...},"shoes":{...}}` | gears and abilities data |
 | `disconnected` | boolean | `"no"` | set `"yes"` if the player disconnected. otherwise, set `"no"`.
 | `crown` | boolean | `"yes"` | X Battle's top 500 player crown flag. Set `null` for other modes |
