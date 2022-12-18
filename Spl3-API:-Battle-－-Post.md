@@ -35,7 +35,7 @@ Content-Type: `application/x-msgpack` or `application/json` (*)
 |`third_team_inked` | integer | `1000` | Tricolor Turf War |
 |`our_team_percent` | decimal `[0.0, 100.0]` | `55.5` | TW |
 |`their_team_percent` | decimal `[0.0, 100.0]` | `41.6` | TW |
-|`their_team_percent` | decimal `[0.0, 100.0]` | `10.2` | Tricolor TW |
+|`third_team_percent` | decimal `[0.0, 100.0]` | `10.2` | Tricolor TW |
 |`our_team_count` | integer `[0, 100]` | `100` | Anarchy |
 |`their_team_count` | integer `[0, 100]` | `5` | Anarchy |
 |`level_before`| integer | `10` | level ("ランク" in JA), before the battle |
