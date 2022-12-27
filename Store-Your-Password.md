@@ -63,31 +63,49 @@ So, you should use strong password and don't use same the password with another 
   3. Use the password generator that provided on the web like [1Password's](https://1password.com/password-generator/).  
      ウェブ上の信頼できるパスワードジェネレータを使用します。例えば [1Password](https://1password.com/password-generator/)
 
-## Where can I verify the process?
+## Where can I verify the process? どうやって検証したらいいですか?
 
 When you register to our system, your data is processed by [`app\models\RegisterForm`](https://github.com/fetus-hina/stat.ink/blob/master/models/RegisterForm.php).  
+システムにユーザー登録するとき、データは`app\models\RegisterForm`によって処理されます。
+
 If the input content is validated, the [`toUserModel` method](https://github.com/fetus-hina/stat.ink/blob/c6720fedec2d5415a947bfb980abad0eb53b42be/models/RegisterForm.php#L57-L69) will be called.  
-In the method, [`Password::hash()` is called](https://github.com/fetus-hina/stat.ink/blob/c6720fedec2d5415a947bfb980abad0eb53b42be/models/RegisterForm.php#L62) and your password will be hashed.
+入力が検証されたあと、`toUserModel` メソッドが呼び出されます。
+
+In the method, [`Password::hash()` is called](https://github.com/fetus-hina/stat.ink/blob/c6720fedec2d5415a947bfb980abad0eb53b42be/models/RegisterForm.php#L62) and your password will be hashed.  
+そのメソッドで `Password::hash()` メソッドが呼び出され、パスワードがハッシュ化されます。
 
 [Here is the implementation of the `Password::hash()` function](https://github.com/fetus-hina/stat.ink/blob/master/components/helpers/Password.php).  
+`Password::hash()` メソッドの実装はこれです。
+
 In the current environment, the Argon2id algorithm is selected as described above.  
-In the past, Bcrypt and Arigon2i algorithms were selected.  
+現在の環境では、Argon2id アルゴリズムが選択されます。
+
+In the past, Bcrypt and Argon2i algorithms were selected.  
+過去には、Brypt や Argon2i アルゴリズムが選択されていました。
 
 The `preprocess` method does nothing with the Argon algorithms.  
-The Bcrypt algorithm used [preprocessing](https://github.com/fetus-hina/stat.ink/blob/c6720fedec2d5415a947bfb980abad0eb53b42be/components/helpers/Password.php#L47-L48) to ease the restrictions(*).
+`preprocess` メソッドは、Argon アルゴリズムでは何も行いません。
 
-(*) Bcrypt restrictions: If simply use the Bcrypt algorithm, the maximum password length is [limited to 72 characters](https://en.wikipedia.org/wiki/Bcrypt#User_input).
+The Bcrypt algorithm used [preprocessing](https://github.com/fetus-hina/stat.ink/blob/c6720fedec2d5415a947bfb980abad0eb53b42be/components/helpers/Password.php#L47-L48) to ease the restrictions(\*).  
+Bcrypt アルゴリズムでは、Bcrypt の制限(\*)を緩和するために事前処理が行われます。
 
-## Upgrading hash function
+(\*) Bcrypt restrictions: If simply use the Bcrypt algorithm, the maximum password length is [limited to 72 characters](https://en.wikipedia.org/wiki/Bcrypt#User_input).  
+(\*) Bcrypt の制限: Bcrypt アルゴリズムを単純に使用した場合、パスワードの最大長が72文字に制限されます。
 
-When a new hash function becomes available in our system, it will be stored to the database using the new hash function at the time of new registration.
+## Upgrading hash function ハッシュのアップグレード
+
+When a new hash function becomes available in our system, it will be stored to the database using the new hash function at the time of new registration.  
+新しいアルゴリズムが利用可能になった場合、ユーザー登録時に新しいアルゴリズムでハッシュ化されて保存されるようになります。
 
 For passwords stored in the past, we cannot update "hashed value of your password" because we cannot know the actual password.  
-Those passwords will be upgraded when you log into our system.
+Those passwords will be upgraded when you log into our system.  
+過去に登録されたパスワードについては、パスワードがハッシュ化されており、実際のパスワードがわからないため自動アップグレードすることができません。  
+それらのパスワードについては、ログイン時に自動的に新しいアルゴリズムを使用するように更新されます。
 
-This is a best practice as far as I know.
+This is a best practice as far as I know.  
+これは私の知る最良の方法です。
 
-## Examples of passwords that are actually stored to the DB
+## Examples of passwords that are actually stored to the DB 実際にデータベースに格納されるパスワードの例
 
 - The password "password" with Argon2id (current algorithm):
   - `$argon2id$v=19$m=65536,t=4,p=1$SFlnLi54UGs5eThVcXo0Nw$ThCfkdY4QB6spqRH5MGY4AHVvQJbnk6atfaPaehZmxM`
@@ -124,4 +142,6 @@ This is a best practice as far as I know.
   - `$2y$10$tsE.Gz71hqx76cpb3TJv.uR6c5sw/LEK7xBBttZEtYoFqe.orotMK`
 
 Even if you use the same password as someone else, they are stored as different values.  
-Nevertheless, avoid using simple passwords (e.g., "password", "qwerty").
+Nevertheless, avoid using simple passwords (e.g., "password", "qwerty").  
+他の人と同じパスワードを設定したとしても、データベースに保存される値はそれぞれ異なったものになります。（ので、同じパスワードであることすらわかりません）  
+しかし、シンプルなパスワード（例えば "password" や "qwerty"）を設定するのはやめてください。
