@@ -1,32 +1,49 @@
-|  0 | season            | string           |  |  |
-|  1 | period            | datetime         |  |  |
-|  2 | game-ver          | string           |  |  |
-|  3 | lobby             | key-string       |  |  |
-|  4 | mode              | key-string       |  |  |
-|  5 | stage             | key-string       |  |  |
-|  6 | time              | integer          |  |  |
-|  7 | win               | "alpha"|"bravo"  |  |  |
-|  8 | knockout          | boolean          |  |  |
-|  9 | rank              | string           |  |  |
-| 10 | x-power           | integer          |  |  |
-| 11 | our-inked         | integer          |  |  |
-| 12 | our-ink-percent   | decimal          |  |  |
-| 13 | our-count         | integer          |  |  |
-| 14 | our-color         | color (rrggbbaa) |  |  |
-| 15 | our-theme         | localized-string |  |  |
+注意: このダウンロード用CSVはまだベータ版提供であり、スキーマも含めて変更される可能性があります。<br>
+Note: This CSV for download is still a beta offering and is subject to change, including the schema.
+
+
+***
+
+This is a schema information for results data that can download from https://stat.ink/downloads .<br>
+The files are updated between approximately 0:00 UTC and 3:00 UTC.
+
+- The CSV is encoded in UTF-8 and may contain Japanese, Chinese, Korean or Cyrillic characters.
+- If line starts with `#`, the line is a comment.
+- `A`, `alpha` are "Good Guys" and `B`, `bravo` are "Bad Guys".
+  - The `A1` is a stat.ink user (posted the battle). If you use this player's result, statistics may not be correct.
+- Private battles and __Tricolor battles are not output__.
+
+| Column # | Column Name | Type | Example | Meaning |
+|----------|-------------|------|---------|---------|
+|  0 | season            | string           | `Chill Season 2022` |  |
+|  1 | period            | datetime         | `2022-12-26T02:00:00+00:00` | Indicates which period (2 hours window) is. |
+|  2 | game-ver          | string           | `2.0.1` |  |
+|  3 | lobby             | key-string       | `bankara_open` | `regular`: Regular<br>`bankara_challenge`: Anarchy (Series)<br>`bankara_open`: Anarchy (Open)<br>`xmatch`: X Battle<br>`splatfest_challenge`: Splatfest (Pro)<br>`splatfest_open`: Splatfest (Open) |
+|  4 | mode              | key-string       | `yagura` | `nawabari`: Turf War<br>`yagura`: Tower Control<br>`hoko`: Rainmaker<br>`asari`: Clam Blitz |
+|  5 | stage             | key-string       | `masaba` | https://stat.ink/api-info/stage3 |
+|  6 | time              | integer          | `308` | Time length of the battle (seconds) |
+|  7 | win               | `alpha`\|`bravo` | `alpha` | Which team won  |
+|  8 | knockout          | boolean          | `FALSE` |  |
+|  9 | rank              | string           | `S` | `C-`...`S`, `S+`, `S+ 0`...`S+ 50` |
+| 10 | x-power           | integer          | `2000` | Rounded-down to the nearest 10 units. (2000 ⇒ 2000 ≤ XP < 2010) |
+| 11 | our-inked         | integer          | `3667` | Turf War result |
+| 12 | our-ink-percent   | decimal          | `40.2` | Turf War result |
+| 13 | our-count         | integer          | `81` | Ranked-mode result |
+| 14 | our-color         | color (rrggbbaa) | `d0bf08ff` |  |
+| 15 | our-theme         | localized-string | `ほのお` | Splatfest team name |
 | 16 | their-inked       | integer          |  |  |
 | 17 | their-ink-percent | decimal          |  |  |
 | 18 | their-count       | integer          |  |  |
 | 19 | their-color       | color (rrggbbaa) |  |  |
 | 20 | their-theme       | localized-string |  |  |
-| 21 | A1-weapon         | key-string       |  |  |
-| 22 | A1-kill-assist    | integer          |  |  |
-| 23 | A1-kill           | integer          |  |  |
-| 24 | A1-assist         | integer          |  |  |
-| 25 | A1-death          | integer          |  |  |
-| 26 | A1-special        | integer          |  |  |
-| 27 | A1-inked          | integer          |  |  |
-| 28 | A1-abilities      | JSON             |  |  |
+| 21 | A1-weapon         | key-string       | `wakaba` | Player "Alpha-1" weapon<br>https://stat.ink/api-info/weapon3  |
+| 22 | A1-kill-assist    | integer          | `12` | Kills + assists |
+| 23 | A1-kill           | integer          | `12` | Kills |
+| 24 | A1-assist         | integer          | `0` | Assists |
+| 25 | A1-death          | integer          | `3` | Deaths |
+| 26 | A1-special        | integer          | `5` | Special uses |
+| 27 | A1-inked          | integer          | `1062` | Turf inked |
+| 28 | A1-abilities      | JSON             | `{...}` | Gear abilities |
 | 29 | A2-weapon         | key-string       |  |  |
 | 30 | A2-kill-assist    | integer          |  |  |
 | 31 | A2-kill           | integer          |  |  |
