@@ -11,7 +11,11 @@ The files are updated between approximately 0:00 UTC and 3:00 UTC.
 - If line starts with `#`, the line is a comment.
 - `A`, `alpha` are "Good Guys" and `B`, `bravo` are "Bad Guys".
   - The `A1` is a stat.ink user (posted the battle). If you use this player's result, statistics may not be correct.
-- Private battles and __Tricolor battles are not output__.
+- Private battles and **Tricolor battles are not output**.
+- Battles with disconnected players are not output.
+- **Surprisingly, there are columns where JSON is stored.** If you do not use an appropriate parser, you can't read the CSV correctly.
+
+# CSV Schema
 
 | Column # | Column Name | Type | Example | Meaning |
 |----------|-------------|------|---------|---------|
@@ -43,7 +47,7 @@ The files are updated between approximately 0:00 UTC and 3:00 UTC.
 | 25 | A1-death          | integer          | `3` | Deaths |
 | 26 | A1-special        | integer          | `5` | Special uses |
 | 27 | A1-inked          | integer          | `1062` | Turf inked |
-| 28 | A1-abilities      | JSON             | `{...}` | Gear abilities |
+| 28 | A1-abilities      | JSON             | `{...}` | Gear abilities. See "Abilities JSON" below. |
 | 29 | A2-weapon         | key-string       |  |  |
 | 30 | A2-kill-assist    | integer          |  |  |
 | 31 | A2-kill           | integer          |  |  |
@@ -100,3 +104,22 @@ The files are updated between approximately 0:00 UTC and 3:00 UTC.
 | 82 | B4-special        | integer          |  |  |
 | 83 | B4-inked          | integer          |  |  |
 | 84 | B4-abilities      | JSON             |  |  |
+
+## Abilities JSON
+
+```json
+{
+  "ink_recovery_up": 1.6,
+  "quick_respawn": 1,
+  "ink_saver_main": 0.3,
+  "run_speed_up": 0.3,
+  "special_saver": 0.3,
+  "swim_speed_up": 0.3,
+  "drop_roller": true
+}
+```
+
+The value indicates how many main-equivalent effects are achieved. The maximum is `5.7`.<br>
+Such as Ninja Squid, set to `true`.
+
+See also https://stat.ink/api-info/ability3
