@@ -23,7 +23,7 @@ The files are updated between approximately 0:00 UTC and 3:00 UTC.
 |  1 | period            | datetime         | `2022-12-26T02:00:00+00:00` | Indicates which period (2 hours window) is. |
 |  2 | game-ver          | string           | `2.0.1` |  |
 |  3 | lobby             | key-string       | `bankara_open` | `regular`: Regular<br>`bankara_challenge`: Anarchy (Series)<br>`bankara_open`: Anarchy (Open)<br>`xmatch`: X Battle<br>`splatfest_challenge`: Splatfest (Pro)<br>`splatfest_open`: Splatfest (Open) |
-|  4 | mode              | key-string       | `yagura` | `nawabari`: Turf War<br>`yagura`: Tower Control<br>`hoko`: Rainmaker<br>`asari`: Clam Blitz |
+|  4 | mode              | key-string       | `yagura` | `nawabari`: Turf War<br>`area`: Splat Zones<br>`yagura`: Tower Control<br>`hoko`: Rainmaker<br>`asari`: Clam Blitz |
 |  5 | stage             | key-string       | `masaba` | https://stat.ink/api-info/stage3 |
 |  6 | time              | integer          | `308` | Time length of the battle (seconds) |
 |  7 | win               | `alpha`\|`bravo` | `alpha` | Which team won  |
