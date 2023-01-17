@@ -9,8 +9,8 @@ The files are updated between approximately 0:00 UTC and 3:00 UTC.
 
 - The CSV is encoded in UTF-8 and may contain Japanese, Chinese, Korean or Cyrillic characters.
 - If line starts with `#`, the line is a comment.
-- `A`, `alpha` are "Good Guys" and `B`, `bravo` are "Bad Guys".
-  - The `A1` is a stat.ink user (posted the battle). If you use this player's result, statistics may not be correct.
+- `A`, `alpha`, `our` are "Good Guys" and `B`, `bravo`, `their` are "Bad Guys".
+  - The `A1` is a stat.ink user (posted the battle). **If you use this player's result, statistics may not be correct.**<br>`A1`はstat.inkの投稿者です。このプレーヤーを含めて統計情報を作成した場合、ブキの使用数などを過大に見積もることになります。
 - Private battles and **Tricolor battles are not output**.
 - Battles with disconnected players are not output.
 - **Surprisingly, there are columns where JSON is stored.** If you do not use an appropriate parser, you can't read the CSV correctly.
