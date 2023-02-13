@@ -29,17 +29,17 @@ The files are updated between approximately 0:00 UTC and 3:00 UTC.
 |  7 | win               | `alpha`\|`bravo` | `alpha` | Which team won  |
 |  8 | knockout          | boolean          | `FALSE` |  |
 |  9 | rank              | string           | `S` | `C-`...`S`, `S+`, `S+ 0`...`S+ 50` |
-| 10 | x-power           | integer          | `2000` | Rounded-down to the nearest 10 units. (2000 ⇒ 2000 ≤ XP < 2010) |
-| 11 | our-inked         | integer          | `3667` | Turf War result |
-| 12 | our-ink-percent   | decimal          | `40.2` | Turf War result |
-| 13 | our-count         | integer          | `81` | Ranked-mode result |
-| 14 | our-color         | color (rrggbbaa) | `d0bf08ff` |  |
-| 15 | our-theme         | localized-string | `ほのお` | Splatfest team name |
-| 16 | their-inked       | integer          |  |  |
-| 17 | their-ink-percent | decimal          |  |  |
-| 18 | their-count       | integer          |  |  |
-| 19 | their-color       | color (rrggbbaa) |  |  |
-| 20 | their-theme       | localized-string |  |  |
+| 10 | power             | decimal          | `2345.6` | Used for both X Power and Fest Power |
+| 11 | alpha-inked       | integer          | `3667` | Turf War result |
+| 12 | alpha-ink-percent | decimal          | `40.2` | Turf War result |
+| 13 | alpha-count       | integer          | `81` | Ranked-mode result |
+| 14 | alpha-color       | color (rrggbbaa) | `d0bf08ff` |  |
+| 15 | alpha-theme       | localized-string | `ほのお` | Splatfest team name |
+| 16 | bravo-inked       | integer          |  |  |
+| 17 | bravo-ink-percent | decimal          |  |  |
+| 18 | bravo-count       | integer          |  |  |
+| 19 | bravo-color       | color (rrggbbaa) |  |  |
+| 20 | bravo-theme       | localized-string |  |  |
 | 21 | A1-weapon         | key-string       | `wakaba` | Player "Alpha-1" weapon<br>https://stat.ink/api-info/weapon3  |
 | 22 | A1-kill-assist    | integer          | `12` | Kills + assists |
 | 23 | A1-kill           | integer          | `12` | Kills |
@@ -104,6 +104,12 @@ The files are updated between approximately 0:00 UTC and 3:00 UTC.
 | 82 | B4-special        | integer          |  |  |
 | 83 | B4-inked          | integer          |  |  |
 | 84 | B4-abilities      | JSON             |  |  |
+| 85 | medal1-grade      | `gold`|`silver`  | `gold` |  |
+| 86 | medal1-name       | string           | `#1 Overall Splatter` | The English version of the name will be output as much as possible, but localized name may be output. |
+| 87 | medal2-grade      | `gold`|`silver`  |  |  |
+| 88 | medal2-name       | string           |  |  |
+| 87 | medal3-grade      | `gold`|`silver`  |  |  |
+| 88 | medal3-name       | string           |  |  |
 
 ## Abilities JSON
 
@@ -119,7 +125,7 @@ The files are updated between approximately 0:00 UTC and 3:00 UTC.
 }
 ```
 
-The value indicates how many main-equivalent effects are achieved. The maximum is `5.7`.<br>
+The value indicates how many main-equivalent effects are achieved (a.k.a "5.7 format). The maximum is `5.7`.<br>
 Such as Ninja Squid, set to `true`.
 
 See also https://stat.ink/api-info/ability3
