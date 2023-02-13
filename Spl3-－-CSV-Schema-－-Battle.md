@@ -104,11 +104,11 @@ The files are updated between approximately 0:00 UTC and 3:00 UTC.
 | 82 | B4-special        | integer          |  |  |
 | 83 | B4-inked          | integer          |  |  |
 | 84 | B4-abilities      | JSON             |  |  |
-| 85 | medal1-grade      | `gold`|`silver`  | `gold` |  |
+| 85 | medal1-grade      | `gold`\|`silver`  | `gold` |  |
 | 86 | medal1-name       | string           | `#1 Overall Splatter` | The English version of the name will be output as much as possible, but localized name may be output. |
-| 87 | medal2-grade      | `gold`|`silver`  |  |  |
+| 87 | medal2-grade      | `gold`\|`silver`  |  |  |
 | 88 | medal2-name       | string           |  |  |
-| 87 | medal3-grade      | `gold`|`silver`  |  |  |
+| 87 | medal3-grade      | `gold`\|`silver`  |  |  |
 | 88 | medal3-name       | string           |  |  |
 
 ## Abilities JSON
