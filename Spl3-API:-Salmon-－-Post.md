@@ -12,9 +12,10 @@ Content-Type: `application/x-msgpack` or `application/json`
 | `uuid` | uuid-string | `"b771b3dc-b50d-445b-97cd-a59e9cca541c"` | UUID to identify the job on the client side.<br>See [here](#splatnet-data-based-uuid) for the recommended calculation method when creating on the basis of data obtained from SplatNet 3.<br><b>Be careful:</b> Calculation method differs from battle |
 | `private` | boolean | `"no"` | "Is Private Job" flag. Set `"yes"` when played a private job, otherwise send `"no"`. (Do not omit) |
 | `big_run`| boolean | `"no"` | "Is Big Run" flag. Set `"yes"` when played a Big Run, otherwise send `"no"`. (Do not omit this flag) |
+| `eggstra_work` | boolean | `"no"` | "Is Eggstra Work" flag. Set `"yes`" when played an Eggstra Work. Defaults to "`no`" |
 | `stage` | key-string | `"meuniere"` | https://stat.ink/api-info/stage3<br>Send Salmon Run stage key (`big_run` = `"no"`).<br>Send VS-stage key (`big_run` = `"yes"`) |
-| `danger_rate` | number `[0, 333.3]` | `123.4` | Send `123.4` for `123.4%` |
-| `clear_waves` | integer `[0, 3]` | `3` | `0` = Failed in Wave1<br>`3` = Normal waves cleared<br>The result of the Xtra wave (King Salmonid's wave) is not relevant here. |
+| `danger_rate` | number `[0, 333.3]` | `123.4` | Send `123.4` for `123.4%` (Not Verified: Send `null` for Eggstra Work) |
+| `clear_waves` | integer `[0, 3]` | `3` | `0` = Failed in Wave1<br>`3` = Normal waves cleared<br>The result of the Xtra wave (King Salmonid's wave) is not relevant here.<br>For Eggstra Work, you can send `[0, 5]` |
 | `fail_reason` | key-string | `"wipe_out"` | `"wipe_out"`: Wipe out<br>`"time_limit"`: Time is up<br>`null`: Cleared/Unknown |
 | `king_smell` | integer `[0, 5]` | `5` | Salmometer (ja:オカシラゲージ) |
 | `king_salmonid` | key-string | `"yokozuna"` | https://stat.ink/api-info/boss-salmonid3<br>If it appeared, then the key-string of King Salmonid.<br>If it did not appear, then `null` or unset |
@@ -32,7 +33,7 @@ Content-Type: `application/x-msgpack` or `application/json`
 | `job_score` | integer | `53` | |
 | `job_rate` | number | `2.29` | |
 | `job_bonus` | integer | `0` | maybe one of `0`, `50` or `100` |
-| `waves` | array&lt;[Wave struct](#wave-structure)&gt; (1-4 elements) | `[{"tide": "low", ...}, ...]` | Waves information. The 4th element is Xtra Wave |
+| `waves` | array&lt;[Wave struct](#wave-structure)&gt; (1-4 elements) | `[{"tide": "low", ...}, ...]` | Waves information. The 4th element is Xtra Wave.<br>For Eggstra Work, you can send 5 elements |
 | `players` | array&lt;[Player struct](#player-structure)&gt; (1-4 elements) | `[{"name": "...", ...}, ...]` | Players information. Typ. 4 elements |
 | `bosses` | map&lt;key-string, [Boss-struct](#boss-structure)&gt; | (see example) | Boss appearances and defeated<br>key-string: https://stat.ink/api-info/boss-salmonid3 |
 | `note` | string | | public note |
@@ -51,6 +52,7 @@ Content-Type: `application/x-msgpack` or `application/json`
 |-|-|-|-|
 | `tide` | key-string | `"low"` | Water level, `high`, `normal` or `low` |
 | `event` | key-string | `"cohock_charge"` | https://stat.ink/api-info/salmon-event3<br>For normal wave, set `null` or unset |
+| `danger_rate` | number [0.0, 333.3] | `123.4` | Only for Eggstra Work. Set `null` for other modes |
 | `golden_quota` | integer | `23` | Golden Eggs quota (ja:ノルマ)<br>Set `null` for Xtra Wave |
 | `golden_delivered` | integer | `24` | Golden Eggs delivered (ja:納品数)<br>Set `null` for Xtra Wave |
 | `golden_appearances` | integer | `45` | Golden Eggs appearances |
