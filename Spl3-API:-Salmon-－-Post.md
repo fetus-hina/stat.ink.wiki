@@ -69,7 +69,7 @@ Content-Type: `application/x-msgpack` or `application/json`
 | `splashtag_title` | string | `"アゲアゲのルーキー"` | title in splashtag, localized & joined |
 | `uniform` | key-string | `"orange"` | https://stat.ink/api-info/salmon-uniform3 |
 | `special` | key-string | `"nicedama"` | https://stat.ink/api-info/weapon3 (Special) |
-| `weapons` | array&lt;key-string&gt; (1-4 elements) | `["wakaba", "splatcharger", "splatroller", "bold"]` | Loaned weapon for each wave<br>`null` for unknown<br>https://stat.ink/api-info/weapon3 |
+| `weapons` | array&lt;key-string&gt; (1-5 elements) | `["wakaba", "splatcharger", "splatroller", "bold"]` | Loaned weapon for each wave<br>`null` for unknown<br>https://stat.ink/api-info/weapon3 |
 | `golden_eggs` | integer | `14` | Golden Eggs delivered |
 | `golden_assist` | integer | `8` | Golden Eggs touched then delivered it by another player |
 | `power_eggs` | integer | `1015` | Power Eggs collected |
