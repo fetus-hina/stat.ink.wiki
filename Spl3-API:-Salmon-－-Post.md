@@ -1,7 +1,5 @@
 not detailed, for stat.ink API pro**fresh**ionals:
 
-Note: Eggstra Work-related things is not deployed to production server. As for the current implementation status, please refer to [#1197](https://github.com/fetus-hina/stat.ink/issues/1197) and [#1216](https://github.com/fetus-hina/stat.ink/pull/1216).
-
 # Request
 Endpoint URL: `https://stat.ink/api/v3/salmon`<br>
 Request Method: `POST` or `PUT`<br>
