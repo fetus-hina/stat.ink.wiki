@@ -12,7 +12,7 @@ All parameters are optional
 
 | name | type | example | info |
 |-|-|-|-|
-|`lobby`|key-string|`regular`|Filter by lobby<br>One of `adaptive`, `regular`, `bankara`, `bankara_challenge`, `bankara_open`, `private`.<br>If `adaptive` is given, returns adapted data for use with SplatNet.<br>If `bankara` is given, returns merged `_challenge` and `_open`.|
+|`lobby`|key-string|`regular`|Filter by lobby<br>One of `adaptive`, `regular`, `bankara`, `bankara_challenge`, `bankara_open`, `private`.<br>If `adaptive` is given, returns adapted data for use with SplatNet. (recommended)<br>If `bankara` is given, returns merged `_challenge` and `_open`.|
 
 # Response
 
