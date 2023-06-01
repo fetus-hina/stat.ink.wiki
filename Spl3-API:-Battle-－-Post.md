@@ -15,7 +15,7 @@ Content-Type: `application/x-msgpack` or `application/json` (*)
 |`image_judge`| image | | a screenshot image of Judd (referee) and teams' pts |
 |`image_result` | image | | a screenshot image of scoreboard (8 players shown) |
 |`image_gear` | image | | a screenshot image of user's gears |
-|`lobby`|key-string|`"regular"`|one of `regular`, `bankara_challenge`, `bankara_open`, `xmatch`, `splatfest_challenge`, `splatfest_open`, `private`<br>[JSON] https://stat.ink/api/v3/lobby |
+|`lobby`|key-string|`"regular"`|one of `regular`, `bankara_challenge`, `bankara_open`, `event`, `xmatch`, `splatfest_challenge`, `splatfest_open`, `private`<br>[JSON] https://stat.ink/api/v3/lobby |
 |`rule`|key-string|`"nawabari"`|one of `nawabari`(TW), `area`(SZ), `hoko`(RM), `yagura`(TC), `asari`(CB), `tricolor`<br>[JSON] https://stat.ink/api/v3/rule |
 |`stage`|key-string|`"yunohana"`| https://stat.ink/api-info/stage3<br>[JSON] https://stat.ink/api/v3/stage |
 |`weapon`|key-string|`"wakaba"`| https://stat.ink/api-info/weapon3<br>[JSON] https://stat.ink/api/v3/weapon |
