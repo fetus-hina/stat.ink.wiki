@@ -20,7 +20,7 @@ Content-Type: `application/x-msgpack` or `application/json` (*)
 |`stage`|key-string|`"yunohana"`| https://stat.ink/api-info/stage3<br>[JSON] https://stat.ink/api/v3/stage |
 |`weapon`|key-string|`"wakaba"`| https://stat.ink/api-info/weapon3<br>[JSON] https://stat.ink/api/v3/weapon |
 |`result`|key-string|`"win"`|one of `win`, `lose`, `draw`, `exempted_lose` |
-|`knockout`|boolean|`"no"`|for TW, set `null` or not sending |
+|`knockout`|boolean|`"no"`| `yes`: knock out<br>`no`: time exceeded or failed to reverse<br>null: unknown or (Tricolor-)TW |
 |`rank_in_team`|integer `[1, 4]`| `2` | position in scoreboard |
 |`kill`|integer `[0, 99]`| `2` | |
 |`assist`|integer `[0, 99]`| `3` | |
