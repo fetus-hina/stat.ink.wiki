@@ -1,9 +1,3 @@
-注意: このダウンロード用CSVはまだベータ版提供であり、スキーマも含めて変更される可能性があります。<br>
-Note: This CSV for download is still a beta offering and is subject to change, including the schema.
-
-
-***
-
 This is a schema information for results data that can download from https://stat.ink/downloads .<br>
 The files are updated between approximately 0:00 UTC and 3:00 UTC.
 
@@ -22,14 +16,14 @@ The files are updated between approximately 0:00 UTC and 3:00 UTC.
 |  0 | season            | string           | `Chill Season 2022` |  |
 |  1 | period            | datetime         | `2022-12-26T02:00:00+00:00` | Indicates which period (2 hours window) is. |
 |  2 | game-ver          | string           | `2.0.1` |  |
-|  3 | lobby             | key-string       | `bankara_open` | `regular`: Regular<br>`bankara_challenge`: Anarchy (Series)<br>`bankara_open`: Anarchy (Open)<br>`xmatch`: X Battle<br>`splatfest_challenge`: Splatfest (Pro)<br>`splatfest_open`: Splatfest (Open) |
+|  3 | lobby             | key-string       | `bankara_open` | `regular`: Regular<br>`bankara_challenge`: Anarchy (Series)<br>`bankara_open`: Anarchy (Open)<br>`xmatch`: X Battle<br>`splatfest_challenge`: Splatfest (Pro)<br>`splatfest_open`: Splatfest (Open)<br>`event`: Challenge |
 |  4 | mode              | key-string       | `yagura` | `nawabari`: Turf War<br>`area`: Splat Zones<br>`yagura`: Tower Control<br>`hoko`: Rainmaker<br>`asari`: Clam Blitz |
 |  5 | stage             | key-string       | `masaba` | https://stat.ink/api-info/stage3 |
 |  6 | time              | integer          | `308` | Time length of the battle (seconds) |
 |  7 | win               | `alpha`\|`bravo` | `alpha` | Which team won  |
 |  8 | knockout          | boolean          | `FALSE` |  |
 |  9 | rank              | string           | `S` | `C-`...`S`, `S+`, `S+ 0`...`S+ 50` |
-| 10 | power             | decimal          | `2345.6` | Used for both X Power and Fest Power |
+| 10 | power             | decimal          | `2345.6` | Anarchy Power, Challenge Power, Splatfest Power or X Power |
 | 11 | alpha-inked       | integer          | `3667` | Turf War result |
 | 12 | alpha-ink-percent | decimal          | `40.2` | Turf War result |
 | 13 | alpha-count       | integer          | `81` | Ranked-mode result |
@@ -110,6 +104,7 @@ The files are updated between approximately 0:00 UTC and 3:00 UTC.
 | 88 | medal2-name       | string           |  |  |
 | 87 | medal3-grade      | `gold`\|`silver`  |  |  |
 | 88 | medal3-name       | string           |  |  |
+| 89 | event             | string           | "New Season Challenge" | Challenge name |
 
 ## Abilities JSON
 
