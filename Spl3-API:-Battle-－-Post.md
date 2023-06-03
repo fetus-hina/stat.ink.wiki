@@ -57,6 +57,8 @@ Content-Type: `application/x-msgpack` or `application/json` (*)
 |`clout_before` | integer | | Splatfest Clout, before the battle |
 |`clout_after` | integer | | Splatfest Clout, after the battle |
 |`clout_change` | integer | | Splatfest Clout, equals to `clout_after - clout_before` if you know them |
+|`event` | base64-string | `"TGVhZ3VlTWF0Y2hFdmVudC1OZXdTZWFzb25DdXA="` | "Challenge" (ja: イベント, internal: League) Type ID (base64) if you know |
+|`event_power` | decimal `[0.0, 9999.9]` | `1234.5` | Challenge Power |
 |`cash_before` | integer | `10000` | | |
 |`cash_after` | integer | `11000` | | |
 |`our_team_color` | color-string | `"11223344"` | See description below |
