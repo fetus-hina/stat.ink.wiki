@@ -76,8 +76,8 @@ Content-Type: `application/x-msgpack` or `application/json`
 | `rescue` | integer | `2` | The player <u>rescues</u> other players |
 | `rescued` | integer | `1` | The player <u>rescued by other player</u> (Close to death count) |
 | `defeat_boss` | integer | `5` | The player `5` kills the Boss Salmonids in this example |
-| `disconnected` | boolean | `"no"` | set `"yes"` if the player disconnected. otherwise, set `"no"`.
-
+| `disconnected` | boolean | `"no"` | set `"yes"` if the player disconnected. otherwise, set `"no"`. |
+| `species` | key-string | `"inkling"` | `"inkling"` or `"octoling"` |
 
 ## Boss structure
 
