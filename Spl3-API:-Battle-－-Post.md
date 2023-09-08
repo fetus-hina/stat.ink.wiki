@@ -106,8 +106,9 @@ Content-Type: `application/x-msgpack` or `application/json` (*)
 | `special` | integer | `1` | |
 | `signal` |integer `[0, 99]`| `1` | Tricolor TW, try to secure the signal |
 | `gears` | [gears struct](#gears-structure) | `{"headgear":{...},"clothing":{...},"shoes":{...}}` | gears and abilities data |
-| `disconnected` | boolean | `"no"` | set `"yes"` if the player disconnected. otherwise, set `"no"`.
-| `crown` | boolean | `"yes"` | X Battle's top 500 player crown flag. Set `null` for other modes |
+| `disconnected` | boolean | `"no"` | Set `"yes"` if the player disconnected. otherwise, set `"no"`.
+| `crown` | boolean | `"yes"` | Set `"yes"` if the player has a crown.<br>This field is This field is set automatically if you set a specific value for `crown_type`.<br>If this field is set to `"yes"` and `crown_type` is not set a value, it is assumed that `crown_type` is set to `"x"` for compatibility. |
+| `crown_type` | key-string | `"x"` | `"x"`: X Battles Top 500 crown<br>`"100x"`: Winner of the Splatfest 100x battle<br>`"333x"`: Winner of the Splatfest 333x battle<br>See also the description of the `crown` field. |
 | `species` | key-string | `"inkling"` | `"inkling"` or `"octoling"` |
 
 ![image](https://user-images.githubusercontent.com/848666/190267425-f636a9c2-1713-4ff2-a13d-d73a895047d2.png)
