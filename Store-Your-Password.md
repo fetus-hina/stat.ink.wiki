@@ -46,8 +46,8 @@ So, you should use strong password and don't use same the password with another 
   - All characters can be used. (Even you can use emoji 😀, kanji 漢字, Arabic alphabet العَرَبِيَّة‎ and so on if the browser allows.)  
     すべての文字が使用可能です。（ブラウザが許すなら、絵文字、漢字、アラビア文字なども入力できます）
 
-  - 8 characters or more (recommended: 10 characters or more)  
-    8 文字以上で作成してください（推奨: 10 文字以上）
+  - 10 characters or more (recommended: 12 characters or more)  
+    10 文字以上で作成してください（推奨: 12 文字以上）
 
   - The maximum number of characters is not defined (Accepts up to a few **megabytes**, but have not tested. I believe no one is using such a password.)  
     最大文字数は未定義です。（数メガバイトまで受け入れるはずですが、テストしていません）
