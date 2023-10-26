@@ -120,7 +120,7 @@ The files are updated between approximately 0:00 UTC and 3:00 UTC.
 }
 ```
 
-The value indicates how many main-equivalent effects are achieved (a.k.a. "5.7 format"). The maximum is `5.7`.<br>
-Such as Ninja Squid, set to `true`.
+The value indicates how many main-equivalent effects are achieved (a.k.a. "5.7 format"). The maximum is typically `5.7`.<br>
+The main-only ability such as Ninja Squid, set to `true`.
 
 See also https://stat.ink/api-info/ability3
