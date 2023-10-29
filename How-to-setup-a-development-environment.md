@@ -62,7 +62,7 @@ See [statink/devenv-vagrant](https://github.com/statink/devenv-vagrant)
    JP3CKI RPM repository を設定します(作者の管理するRPMレポジトリです):
 
     - `# curl -sL https://rpm.fetus.jp/jp3cki.repo -o /etc/yum.repos.d/jp3cki.repo`
-    - `# yum-config-manager --enable jp3cki jp3cki-h2o-mainline`
+    - `# yum-config-manager --enable jp3cki jp3cki-h2o-rolling`
 
 5. Setup Node.JS RPM repository:  
    Node.JS のレポジトリを設定します:
