@@ -55,8 +55,8 @@ Content-Type: `application/x-msgpack` or `application/json` (*)
 |`bankara_power_before` | decimal `[0.0, 9999.9]` | `2345.6` | Anarchy (Open) Power, after the battle |
 |`bankara_power_after` | decimal `[0.0, 9999.9]` | `2345.6` | Anarchy (Open) Power, after the battle |
 |`fest_power` | decimal `[0.0, 9999.9]` | `2345.6` | Splatfest Power (Pro) |
-|`fest_dragon` | key-string | `333x` | Set `10x` or `decuple` when the Splatfest battle is "10x Battle"<br>Set `100x` or `dragon` when the battle is "100x Battle"<br>Set `333x` or `double_dragon` when the battle is "333x Battle"<br>Otherwise, set nothing or empty-string (the battle is "1x Battle" or it is not a Splatfest battle) |
-|`conch_clash` | key-string | `33x`| Set `1x`, `10x` or `33x` for Conch Clash (ja: ホラガイ争奪戦), `null` or not set for non-Splatfest nor non-Conch Clash battles |
+|`fest_dragon` | key-string | `"333x"` | Set `10x` or `decuple` when the Splatfest battle is "10x Battle"<br>Set `100x` or `dragon` when the battle is "100x Battle"<br>Set `333x` or `double_dragon` when the battle is "333x Battle"<br>Otherwise, set nothing or empty-string (the battle is "1x Battle" or it is not a Splatfest battle) |
+|`conch_clash` | key-string | `"33x"`| Set `1x`, `10x` or `33x` for Conch Clash (ja: ホラガイ争奪戦), `null` or not set for non-Splatfest nor non-Conch Clash battles |
 |`clout_before` | integer | | Splatfest Clout, before the battle |
 |`clout_after` | integer | | Splatfest Clout, after the battle |
 |`clout_change` | integer | | Splatfest Clout, equals to `clout_after - clout_before` if you know them |
