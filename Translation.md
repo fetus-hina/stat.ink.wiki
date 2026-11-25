@@ -1,140 +1,127 @@
 TRANSLATION
 ===========
 
-BASIC INFO AND REFERENCE
-------------------------
+HOW TRANSLATION WORKS
+---------------------
 
-- First, please read [Yii Framework 2 I18N document](http://www.yiiframework.com/doc-2.0/guide-tutorial-i18n.html) (Particularly "Plural" Section).
-- The author, 相沢陽菜 *AIZAWA Hina*<sup>[?](https://en.wikipedia.org/wiki/Japanese_name#Japanese_names_in_English_and_other_Western_languages) [?](https://en.wikipedia.org/wiki/Romanization_of_Japanese)</sup>, is not good at English. Living in Japan and speak only Japanese. So some sentences may ugly English.
-- Mainly, the website's messages in US-English. So, we should translate US-English to other languages.
-- Some Japanese texts are not translated and not written how to translate it on this page.
-- The website uses layered translation. For example, if a user shows in Canadian French, the website will refer to the files in the following order: `fr-CA, fr, (not translated)`.
-- In stat.ink, the main country of use of the language is represented by language code only (except English and Chinese). For example:
+- stat.ink is developed by 相沢陽菜 *AIZAWA Hina*<sup>[?](https://en.wikipedia.org/wiki/Japanese_name#Japanese_names_in_English_and_other_Western_languages) [?](https://en.wikipedia.org/wiki/Romanization_of_Japanese)</sup>, who lives in Japan.
+  The original texts are written in Japanese and English by the author.
+- The source messages in the code are written in US English (`en-US`). Every translation is a mapping from the US English message to the translated one.
+- The other languages are translated using AI (large language models). So they may contain mistranslations or unnatural expressions. Corrections by human speakers are very welcome.
+- In-game terms such as weapons, stages and gear use the official translations by Nintendo wherever possible.
+  For languages without an official localization of the game (e.g., Brazilian Portuguese), these proper nouns are intentionally left untranslated (shown in English).
+- Texts that have not been translated yet (empty strings in the translation files) are shown in US English.
+- The translation files are standard [Yii Framework 2 message files](https://www.yiiframework.com/doc/guide/2.0/en/tutorial-i18n). Messages use the [ICU message format](https://unicode-org.github.io/icu/userguide/format_parse/messages/), including placeholders (`{name}`) and plural forms (`{n, plural, ...}`).
 
-    - Japanese (Japan) `ja-JP` : use `ja`
+TRANSLATION FILES
+-----------------
+
+The translation files are located in the `messages` directory. Each language/region has its own directory, and each file in it is a "category" (e.g., `app.php`, `weapon3.php`).
+
+```
+messages/
+  ja/        # Japanese (the master catalog; see below)
+  en-GB/     # British English
+  de/        # German
+  es/        # European Spanish (Spain)
+  es-MX/     # Latin American Spanish
+  fr/        # European French (France)
+  fr-CA/     # Canadian French
+  it/        # Italian
+  ko/        # Korean
+  nl/        # Dutch
+  pt-BR/     # Brazilian Portuguese
+  ru/        # Russian
+  zh-CN/     # Simplified Chinese (People's Republic of China)
+  zh-TW/     # Traditional Chinese (Taiwan, Hong Kong, Macau)
+```
+
+- The Japanese catalog (`messages/ja`) is the master. The author adds new messages to it, and the same keys are copied to the other languages with empty translations.
+  You don't need to (and shouldn't) add or remove keys by yourself; just fill in or fix the translations.
+- The website uses layered translation. For example, if a user views the website in Canadian French, the website refers to the files in the following order: `fr-CA`, `fr`, (US English source).
+  So the regional directories (`en-GB`, `es-MX`, `fr-CA`) contain only the differences from their base language. If a message is the same as in the base language, leave it as an empty string.
+- The main country of use of the language is represented by the language code only (except English and Chinese). For example:
+
     - Spanish (Spain) `es-ES` : use `es`
     - French (France) `fr-FR` : use `fr`
     - German (Germany) `de-DE` : use `de`
-    - Russian (Russia) `ru-RU` : use `ru`
 
-    And in other regions, it's represented by country code and region code. For example:
+    And in other regions, it's represented by the language code and the region code. For example:
 
-    - Spanish (Latin America) : use `es-MX` (use code of Mexico, for technical reasons)
+    - Spanish (Latin America) : use `es-MX` (the code of Mexico, for technical reasons)
     - French (Canada) : use `fr-CA`
 
-    About English, it's exceptional because "source language is en-US".
+    English is exceptional because the source language is `en-US`.
 
-    - English (US) `en-US` : use `en` (and not use translation files)
+    - English (US) `en-US` : no translation files (the source messages are used as is)
     - English (UK) `en-GB` : use `en-GB`
 
-    About Chinese, don't omit region codes. i.e., the directory `zh` cannot exist.
+    About Chinese, the region codes are not omitted (i.e., the directory `zh` doesn't exist).
 
     - Chinese (PRC, Simplified 简体) `zh-CN` : use `zh-CN`
     - Chinese (Taiwan/Hong Kong/Macau, Traditional 繁體) `zh-TW` : use `zh-TW`
 
-    I know that I should essentially be using `zh-hans` or `zh-hant` (if different translations are used in Taiwan and Hong Kong, `zh-hans-TW` and `zh-hans-HK` should be used).  
-    However, I decided to use zh-CN and zh-TW for compatibility with many libraries.  
+    I know that I should essentially be using `zh-Hans` or `zh-Hant`.
+    However, I decided to use `zh-CN` and `zh-TW` for compatibility with many libraries.
     Please let me know if I should split the translation between Taiwan and Hong Kong. If so, I would create `zh-HK`.
 
-    These rules for only technical reasons. There is no political intention.  
-    i.e., the rules don't mean that the version of the language used in any region is superior, nor does it mean what is an independent country.
+    These rules are only for technical reasons. There is no political intention.
+    i.e., the rules don't mean that the version of the language used in any region is superior, nor do they mean what is an independent country.
 
-    ```
-    messages/
-      ja/        # ... for Japanese. Japanese is used only in Japan and no inherited data.
-      es/        # ... for European Spanish (i.e., Spain's)
-      es-MX/     # ... for American Spanish
-      en/        # ... for American English (i.e., US's); Special rule for English
-      en-GB/     # ... for European English (i.e., UK's)
-      zh-CN/     # ... for Simplified Chinese (People's Republic of China); Special rule for Chinese
-      zh-TW/     # ... for Traditional Chinese (Taiwan, Hong Kong, Macau)
+EDITING RULES
+-------------
+
+- The files are in PHP format. Each line looks like:
+
+    ```php
+    'Source message in US English' => 'Translated message',
     ```
 
-- Starting in late August 2020, we began using machine translated messages. The messages have been translated using [DeepL](https://www.deepl.com/translator).
-  Users can be configured not to use machine translation.
+    Don't change the left side (the source message). Edit only the right side.
+- If the translation contains a single quotation mark or a backslash, escape it like `\'` or `\\`.
+- Keep the placeholders (e.g., `{name}`, `{0}`) as they are. Don't translate the names inside the braces.
+- For plural messages (`{n, plural, one{...} other{...}}`), use the plural categories required by your language (e.g., `few`, `many` for Russian). See the [CLDR plural rules](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html).
+- For in-game terms, please use the official names used in the game in your language.
 
-  The translated files are located in the `messages/_deepl` directory.
+If you can run the application locally, `./yii i18n/check-keys` checks that the messages are valid ICU messages and keep the placeholders of the source messages.
 
-    ```
-    messages/
-      _deepl/
-        de/     # German translations
-        es/     # Spanish translations
-        fr/     # French translations
-        it/     # Italian translations
-        nl/     # Nederlands translations
-        ru/     # Russian translations
-        zh/     # Simplified Chinese translations
-        zh-TW/  # Traditional Chinese translations
-    ```
-
-  These probably include improper translations.
-  You guys can review these files, but you can't request modifications.
-  These files are automatically generated, and any changes you make to them will be destroyed in the future.
-
-  If you encounter problems with the quality of the machine translation, please submit a request to make changes to the regular translation files (located in `messages/LANGCODE/`, not in `_deepl` directory).
-
-  _Special rule to Traditional Chinese:_
-  Because DeepL only supports Simplified Chinese, we use automatic conversion from Simplified Chinese to generate Traditional Chinese.
-  We use [OpenCC](https://github.com/BYVoid/OpenCC) for this conversion.
-
-SUPPORT POLICY
---------------
-
-- Official supported languages (ja, en, fr, es...): We can translate all words, of course.
-
-- Not official supported languages: We can translate except proper-nouns. For example, the users may played in English or other language version of game copy. So, we can't determine translate to which language. Common words such as "battle", "good/bad guys" will be helpful to the user by translating. Please refer to comments of [this issue](https://github.com/fetus-hina/stat.ink/issues/357).
-
-_Proper nouns: weapons', stages' and so on._
-
-SUPPORT NEW LANGUAGE/REGION
----------------------------
-
-Contact me. The author will create template files.
-
-
-UPDATE EXISTS LANGUAGE/REGION
+REQUEST A NEW LANGUAGE/REGION
 -----------------------------
 
-(The easist way, for trivial edit only)
+Please open [an issue](https://github.com/fetus-hina/stat.ink/issues). The author will create the files.
+
+FIX A TRANSLATION
+-----------------
+
+### Report it (the easiest way)
 
 1. Create an account on GitHub if you haven't yet
-2. Open [the issue page](https://github.com/fetus-hina/stat.ink/issues)
-3. Click the "New issue" button on the top right
-4. Fill the form and submit it
+2. Open [the issue page](https://github.com/fetus-hina/stat.ink/issues) and click the "New issue" button
+3. Fill the form and submit it
 
     Please write these things:
 
-      - Target locale (language and region) like "European French" or "French (France)"
-      - The URL displayed the "wrong" sentence
-      - The current "wrong" sentence
-      - The new "right" sentence
+      - Target language (and region) like "French (France)" or "French (Canada)"
+      - The URL where the wrong sentence is displayed
+      - The current wrong sentence
+      - The new correct sentence
 
-(Easy way, for Git beginners)
-
-1. Create an account on GitHub if you haven't yet
-2. Visit [the project page](https://github.com/fetus-hina/stat.ink) and click "Fork" button on the top right.
-    Then, GitHub creates a "forked" repository like `youraccount/stat.ink`
-3. Open your repository page. (Maybe already opened!)
-4. Move to "messages/_lanuguage-code_" directory
-5. Open a file like "weapon2.php"
-6. Click the pen icon on the top right to edit the file
-7. Edit the file. It's in PHP format. If use single quotation mark or backslash, you need to  escape characters like \\' or \\\\
-8. Fill the "commit changes" form. Please select "create a new branch" option (for smoothly pull-requesting)
-9. Submit the form
-10. Move to your repository page. You'll see a "Pull Request" hint. Follow the hint and create a new "pull request".
-
-(Normal way)
+### Edit on GitHub (for Git beginners)
 
 1. Create an account on GitHub if you haven't yet
-2. Visit [the project page](https://github.com/fetus-hina/stat.ink) and click "Fork" button on the top right.
-    Then, GitHub creates a "forked" repository like `youraccount/stat.ink`
-3. Open your repository page (maybe already opened) and copy an URL from "Clone or download" button. It's like `git@github.com:youraccount/stat.ink.git`
-4. On your machine, paste the URL and clone it. `$ git clone git@github.com:youraccount/stat.ink.git`
-5. Create a new branch to smart pull request. `$ git checkout -b french-patch-1`
-6. Edit files. Translation files are located in "messages" directory
-7. Commit files. `$ git add <edited files>` `$ git commit`
-8. Push to your GitHub repository. `$ git push origin french-patch-1`
-9. Visit to GitHub again and create a new pull request
+2. Open [the `messages` directory](https://github.com/fetus-hina/stat.ink/tree/dev/messages) on the `dev` branch, and then the directory of your language
+3. Open the file to edit (e.g., `weapon3.php`) and click the pen icon ("Edit this file")
+    GitHub will ask you to fork the repository; follow the instructions
+4. Edit the file (see "EDITING RULES" above)
+5. Click "Commit changes...", and then "Propose changes"
+6. Create a pull request to the `dev` branch
 
+### Edit locally (normal way)
 
+1. Fork [the repository](https://github.com/fetus-hina/stat.ink) on GitHub
+2. Clone your fork: `git clone git@github.com:youraccount/stat.ink.git`
+3. Create a new branch from `dev`: `git switch -c french-patch-1 origin/dev`
+4. Edit the files in the `messages` directory
+5. Commit the files: `git add <edited files>` and `git commit`
+6. Push it to your fork: `git push origin french-patch-1`
+7. Create a pull request to the `dev` branch on GitHub
