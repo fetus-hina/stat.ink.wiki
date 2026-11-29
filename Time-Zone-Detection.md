@@ -1,40 +1,45 @@
 # Time Zone Detection
 
-Stat.ink estimates your time zone on your first access.  
+stat.ink estimates your time zone when you first access the site.  
 The estimation is done in the following order:
 
-  1. (Restore time zone from [cookie](https://en.wikipedia.org/wiki/HTTP_cookie))
+  1. Restore the time zone from a [cookie](https://en.wikipedia.org/wiki/HTTP_cookie).
 
-  2. Estimate the current location from your IP address.  
-     The system uses the GeoIP library/database to estimate your time zone from the location.
+  2. Estimate your current location from your IP address.  
+     The system uses a GeoIP library and database to estimate your time zone from the location.
 
-  3. Select the time zone according to the display language of the application.  
-     The display language of the application is obtained from the browser (and/or OS) settings.
+  3. Select a time zone based on the display language of the application.  
+     The display language is obtained from your browser (and/or OS) settings.
+
+  4. If none of the above works, `Etc/UTC` is used.
+
+The detected time zone is saved in a cookie, which is valid for one year (366 days) and is renewed on each access.
+From then on, that time zone is used as long as the cookie remains.
 
 ## Estimate from the IP address
 
-By using the GeoIP library, we can estimate your approximate address from your IP address.  
-(Note: The address we can obtain here is up to the municipal level, and we will never know your actual location.)
+Using the GeoIP library, we can estimate your approximate location from your IP address.  
+(Note: The location we can obtain here is accurate only to the city level at best, and we never learn your actual location.)
 
-For example, from IP address that assigned to author's home, we can get “[Takatsuki](https://en.wikipedia.org/wiki/Takatsuki), Osaka, Japan, Asia” (34.8586N 135.6061E, error: 500km/310mi) with “[Asia/Tokyo](https://en.wikipedia.org/wiki/Japan_Standard_Time)” time zone. This is just enough accuracy to estimate the time zone, but it is about 10km/6mi away from the home.
+For example, the IP address assigned to the author's home resolves to “[Takatsuki](https://en.wikipedia.org/wiki/Takatsuki), Osaka, Japan, Asia” (34.8586°N 135.6061°E, accuracy radius: 500 km / 310 mi) with the “[Asia/Tokyo](https://en.wikipedia.org/wiki/Japan_Standard_Time)” time zone. This is accurate enough to estimate the time zone, yet it is about 10 km / 6 mi away from the actual home.
 
-If the time zone estimated by GeoIP is “our known time zone”, it will be used as it is. These include `Asia/Tokyo`, `America/New_York`, and `Europe/Paris`.
+If the time zone estimated by GeoIP is one of “our known time zones,” it is used as is. These include `Asia/Tokyo`, `America/New_York`, and `Europe/Paris`.
 
-Check out the "our known time zone" on the this page: https://github.com/fetus-hina/stat.ink/wiki/Time-Zone-Support
+See the list of “our known time zones” on this page: https://github.com/fetus-hina/stat.ink/wiki/Time-Zone-Support
 
-Unfortunately, GeoIP returns more than just the time zones listed above.  
-So, if we don't have, we will guess what's “perhaps correct.”  
+Unfortunately, GeoIP may return time zones other than those listed above.  
+In that case, we pick one of our known time zones that is “probably correct”: one that has the same UTC offset and abbreviation in both winter and summer.
 
-For example, if GeoIP returns `Europe/Berlin`, we guess “Central European Time (`Europe/Paris`).”
+For example, if GeoIP returns `Europe/Berlin`, we choose “Central European Time (`Europe/Paris`).”
 
-If the system cannot find a substitutable time zone, the system may adopt an “offset from UTC” such as `Etc/UTC-9`.  
-In this format, 30 minutes offset can not be expressed. We will be required to add a new time zone.
+If no substitute can be found, the system may fall back to a UTC offset time zone such as `Etc/GMT-9` (UTC+9; note that the sign is inverted in these identifiers).  
+This format cannot express offsets with 30 minutes, so such a time zone has to be added to our list.
 
-## Estimate from application language
+## Estimate from the application language
 
-The rule above should determine the time zone in almost all cases, but it is a mechanism provided just in case.
+The rules above should determine the time zone in almost all cases; this mechanism exists just in case.
 
-The system sets the following time zone according to the specified or detected language:
+The system selects the following time zone according to the specified or detected language:
 
 | Language | Time zone |
 |----------|-----------|
@@ -49,9 +54,12 @@ The system sets the following time zone according to the specified or detected l
 | Nederlands | `Europe/Paris` |
 | Русский | `Europe/Moscow` |
 | 日本語 | `Asia/Tokyo` |
+| 한국어 | `Asia/Seoul` |
+| 简体中文 | `Asia/Shanghai` |
+| 繁體中文 | `Asia/Taipei` |
 
-This is a last resort.
+For languages not listed here, this step is skipped and `Etc/UTC` is used.
 
-# Request for time zone addition
+# Requesting a time zone addition
 
-[See this](https://github.com/fetus-hina/stat.ink/wiki/Time-Zone-Support#addition-requests).
+[See this page](https://github.com/fetus-hina/stat.ink/wiki/Time-Zone-Support#correction-requests-for-erroneous-or-incomplete-time-zones).
