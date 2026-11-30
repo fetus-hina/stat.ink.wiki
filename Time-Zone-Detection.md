@@ -52,6 +52,7 @@ The system selects the following time zone according to the specified or detecte
 | Français (CA) | `America/New_York` |
 | Italiano | `Europe/Paris` |
 | Nederlands | `Europe/Paris` |
+| Português (BR) | `America/Sao_Paulo` |
 | Русский | `Europe/Moscow` |
 | 日本語 | `Asia/Tokyo` |
 | 한국어 | `Asia/Seoul` |
